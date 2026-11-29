@@ -173,7 +173,7 @@
                     </div>
                     <div>
                         <label class="pr-label">Jam Mulai<span class="pr-req">*</span></label>
-                        <input type="time" name="jam_mulai" class="pr-control" value="{{ old('jam_mulai') }}" required>
+                        <x-input-jam name="jam_mulai" class="pr-control" value="{{ old('jam_mulai') }}" required />
                     </div>
                     <div>
                         <label class="pr-label">Tanggal Selesai<span class="pr-req">*</span></label>
@@ -181,7 +181,7 @@
                     </div>
                     <div>
                         <label class="pr-label">Jam Selesai<span class="pr-req">*</span></label>
-                        <input type="time" name="jam_selesai" class="pr-control" value="{{ old('jam_selesai') }}" required>
+                        <x-input-jam name="jam_selesai" class="pr-control" value="{{ old('jam_selesai') }}" required />
                     </div>
                 </div>
 

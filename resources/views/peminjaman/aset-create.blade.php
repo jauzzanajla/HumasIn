@@ -167,7 +167,7 @@
                     </div>
                     <div>
                         <label class="pa-label">Jam Mulai<span class="pa-req">*</span></label>
-                        <input type="time" name="jam_mulai" class="pa-control" value="{{ old('jam_mulai') }}" required>
+                        <x-input-jam name="jam_mulai" class="pa-control" value="{{ old('jam_mulai') }}" required />
                     </div>
                     <div>
                         <label class="pa-label">Tanggal Pengembalian<span class="pa-req">*</span></label>
@@ -175,7 +175,7 @@
                     </div>
                     <div>
                         <label class="pa-label">Jam Pengembalian<span class="pa-req">*</span></label>
-                        <input type="time" name="jam_selesai" class="pa-control" value="{{ old('jam_selesai') }}" required>
+                        <x-input-jam name="jam_selesai" class="pa-control" value="{{ old('jam_selesai') }}" required />
                     </div>
                 </div>
 

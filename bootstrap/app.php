@@ -1,9 +1,10 @@
 <?php
 
+use App\Http\Middleware\PreventBackHistory;
+use App\Http\Middleware\RoleMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
-use App\Http\Middleware\RoleMiddleware;
 
 $app = Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -14,6 +15,7 @@ $app = Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias([
             'role' => RoleMiddleware::class,
+            'no-cache' => PreventBackHistory::class,
         ]);
         $middleware->trustProxies(at: '*');
     })
@@ -35,8 +37,8 @@ if (isset($_ENV['VERCEL']) || getenv('VERCEL')) {
         '/framework/sessions',
         '/logs',
     ] as $folder) {
-        if (!is_dir($storagePath . $folder)) {
-            mkdir($storagePath . $folder, 0755, true);
+        if (! is_dir($storagePath.$folder)) {
+            mkdir($storagePath.$folder, 0755, true);
         }
     }
 }

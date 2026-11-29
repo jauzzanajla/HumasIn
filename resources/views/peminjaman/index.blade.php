@@ -239,7 +239,7 @@
     const key = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
     const fromKey = function (k) { const p = k.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
     const esc = function (t) { const d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; };
-    const jam = function (iso) { return iso.slice(11, 16).replace(':', '.'); };
+    const jam = function (iso) { return iso.slice(11, 16); };
 
     const today = new Date();
     let viewMonth = new Date(today.getFullYear(), today.getMonth(), 1);

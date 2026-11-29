@@ -374,7 +374,7 @@
                         </div>
                         <div class="kl-field">
                             <label for="kl-jam">Jam <span class="opt">(opsional)</span></label>
-                            <input id="kl-jam" type="time" class="kl-control" x-model="form.jam">
+                            <x-input-jam id="kl-jam" class="kl-control" x-model="form.jam" />
                         </div>
                     </div>
                     <div class="kl-hint left" x-show="form.tanggal && !editDukungan()"

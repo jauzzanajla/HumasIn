@@ -259,6 +259,9 @@
                             </td>
 
                             <td class="us-center">
+                                @if ($user->peran?->kode_peran === 'SUPER_ADMIN')
+                                    <span class="us-muted">—</span>
+                                @else
                                 <div class="us-actions">
                                     <a href="{{ route('users.edit', $user) }}" class="us-act us-act-edit">Edit</a>
 
@@ -268,6 +271,7 @@
                                         <button type="submit" class="us-act us-act-del">Hapus</button>
                                     </form>
                                 </div>
+                                @endif
                             </td>
                         </tr>
                     @empty

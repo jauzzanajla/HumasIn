@@ -117,7 +117,6 @@
         </label>
     </div>
 
-    @if (session('success')) <div class="rm-alert">{{ session('success') }}</div> @endif
     @if (session('error'))   <div class="rm-alert err">{{ session('error') }}</div> @endif
     @if ($errors->any())
         <div class="rm-alert err">@foreach ($errors->all() as $error)<div>{{ $error }}</div>@endforeach</div>

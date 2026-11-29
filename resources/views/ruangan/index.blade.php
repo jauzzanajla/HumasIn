@@ -329,7 +329,7 @@ document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.btn-delete-ruangan').forEach(function (button) {
         button.addEventListener('click', function () {
             roomName.textContent = this.getAttribute('data-nama');
-            form.action = '/ruangan/' + this.getAttribute('data-id');
+            form.action = @json(route('ruangan.destroy', '__ID__')).replace('__ID__', this.getAttribute('data-id'));
             modal.style.display = 'flex';
         });
     });

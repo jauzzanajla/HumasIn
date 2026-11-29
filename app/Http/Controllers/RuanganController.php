@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Peminjaman;
 use App\Models\Ruangan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -33,22 +34,19 @@ class RuanganController extends Controller
                     'like',
                     "%{$search}%"
                 )
-
-                ->orWhere(
-                    'lokasi',
-                    'like',
-                    "%{$search}%"
-                )
-
-                ->orWhere(
-                    'deskripsi',
-                    'like',
-                    "%{$search}%"
-                );
+                    ->orWhere(
+                        'lokasi',
+                        'like',
+                        "%{$search}%"
+                    )
+                    ->orWhere(
+                        'deskripsi',
+                        'like',
+                        "%{$search}%"
+                    );
 
             });
         }
-
 
         /*
         |--------------------------------------------------------------------------
@@ -65,7 +63,6 @@ class RuanganController extends Controller
 
         }
 
-
         /*
         |--------------------------------------------------------------------------
         | DATA RUANGAN
@@ -75,7 +72,6 @@ class RuanganController extends Controller
         $ruangan = $query
             ->orderBy('nama_ruangan')
             ->get();
-
 
         /*
         |--------------------------------------------------------------------------
@@ -95,7 +91,6 @@ class RuanganController extends Controller
             'TIDAK_TERSEDIA'
         )->count();
 
-
         return view(
             'ruangan.index',
             compact(
@@ -107,7 +102,6 @@ class RuanganController extends Controller
         );
     }
 
-
     /**
      * Menampilkan form tambah ruangan.
      */
@@ -115,7 +109,6 @@ class RuanganController extends Controller
     {
         return view('ruangan.create');
     }
-
 
     /**
      * Menyimpan ruangan baru.
@@ -185,7 +178,6 @@ class RuanganController extends Controller
 
         ]);
 
-
         /*
         |--------------------------------------------------------------------------
         | UPLOAD FOTO
@@ -203,7 +195,6 @@ class RuanganController extends Controller
 
         }
 
-
         /*
         |--------------------------------------------------------------------------
         | SIMPAN DATA
@@ -212,7 +203,6 @@ class RuanganController extends Controller
 
         Ruangan::create($validated);
 
-
         return redirect()
             ->route('ruangan.index')
             ->with(
@@ -220,7 +210,6 @@ class RuanganController extends Controller
                 'Data ruangan berhasil ditambahkan.'
             );
     }
-
 
     /**
      * Menampilkan detail ruangan.
@@ -233,7 +222,6 @@ class RuanganController extends Controller
         );
     }
 
-
     /**
      * Menampilkan form edit ruangan.
      */
@@ -244,7 +232,6 @@ class RuanganController extends Controller
             compact('ruangan')
         );
     }
-
 
     /**
      * Memperbarui data ruangan.
@@ -317,7 +304,6 @@ class RuanganController extends Controller
 
         ]);
 
-
         /*
         |--------------------------------------------------------------------------
         | GANTI FOTO
@@ -338,7 +324,6 @@ class RuanganController extends Controller
 
             }
 
-
             /*
             | Simpan foto baru
             */
@@ -352,7 +337,6 @@ class RuanganController extends Controller
 
         }
 
-
         /*
         |--------------------------------------------------------------------------
         | UPDATE DATA
@@ -360,7 +344,6 @@ class RuanganController extends Controller
         */
 
         $ruangan->update($validated);
-
 
         return redirect()
             ->route('ruangan.index')
@@ -370,7 +353,6 @@ class RuanganController extends Controller
             );
     }
 
-
     /**
      * Menghapus ruangan.
      */
@@ -378,27 +360,48 @@ class RuanganController extends Controller
     {
         /*
         |--------------------------------------------------------------------------
-        | HAPUS FOTO
+        | TOLAK JIKA MASIH ADA PEMINJAMAN AKTIF
+        |--------------------------------------------------------------------------
+        | Peminjaman PENDING / DISETUJUI yang belum dikembalikan.
+        | Riwayat peminjaman tidak ikut dihapus.
         |--------------------------------------------------------------------------
         */
 
-        if ($ruangan->foto) {
+        $masihDipinjam = Peminjaman::where('ruangan_id', $ruangan->id)
+            ->whereIn('status', ['PENDING', 'DISETUJUI'])
+            ->where(function ($q) {
+                $q->whereNull('status_pengembalian')
+                    ->orWhere('status_pengembalian', '!=', 'DIKEMBALIKAN');
+            })
+            ->exists();
 
-            Storage::disk('public')->delete(
-                $ruangan->foto
-            );
-
+        if ($masihDipinjam) {
+            return redirect()
+                ->route('ruangan.index')
+                ->with(
+                    'error',
+                    "Ruangan {$ruangan->nama_ruangan} tidak dapat dihapus karena masih memiliki peminjaman yang menunggu persetujuan atau sedang berjalan."
+                );
         }
-
 
         /*
         |--------------------------------------------------------------------------
-        | HAPUS DATA RUANGAN
+        | HAPUS DATA RUANGAN, LALU FOTONYA
+        |--------------------------------------------------------------------------
+        | Foto dihapus setelah record berhasil dihapus agar foto tidak hilang
+        | bila penghapusan data gagal. Foto kosong dilewati.
         |--------------------------------------------------------------------------
         */
 
+        $foto = $ruangan->foto;
+
         $ruangan->delete();
 
+        if (filled($foto) && Storage::disk('public')->exists($foto)) {
+
+            Storage::disk('public')->delete($foto);
+
+        }
 
         return redirect()
             ->route('ruangan.index')

@@ -21,7 +21,8 @@ class PeminjamanController extends Controller
     */
 
     /** Gabungan kolom tanggal + jam, contoh hasil: "2026-11-08 09:30:00". */
-    private const MULAI   = "CONCAT(tanggal_mulai, ' ', jam_mulai)";
+    private const MULAI = "CONCAT(tanggal_mulai, ' ', jam_mulai)";
+
     private const SELESAI = "CONCAT(tanggal_selesai, ' ', jam_selesai)";
 
     /** Samakan format waktu pembanding menjadi "Y-m-d H:i:s" supaya perbandingannya tepat. */
@@ -43,24 +44,24 @@ class PeminjamanController extends Controller
         return view('peminjaman.index', compact('jadwalRuangan'));
     }
 
-   private function jadwalRuangan()
-{
-    $awal  = $this->waktu(now());
-    $akhir = $this->waktu(now()->addDays(30));
+    private function jadwalRuangan()
+    {
+        $awal = $this->waktu(now());
+        $akhir = $this->waktu(now()->addDays(30));
 
-    return Peminjaman::with('ruangan')
-        ->whereNotNull('ruangan_id')
-        ->whereIn('status', ['PENDING', 'DISETUJUI'])
-        ->where(function ($q) {
-            $q->whereNull('status_pengembalian')
-                ->orWhere('status_pengembalian', '!=', 'DIKEMBALIKAN');
-        })
-        ->whereRaw(self::MULAI . ' < ?', [$akhir])
-        ->whereRaw(self::SELESAI . ' > ?', [$awal])
-        ->orderBy('tanggal_mulai')
-        ->orderBy('jam_mulai')
-        ->get();
-}
+        return Peminjaman::with('ruangan')
+            ->whereNotNull('ruangan_id')
+            ->whereIn('status', ['PENDING', 'DISETUJUI'])
+            ->where(function ($q) {
+                $q->whereNull('status_pengembalian')
+                    ->orWhere('status_pengembalian', '!=', 'DIKEMBALIKAN');
+            })
+            ->whereRaw(self::MULAI.' < ?', [$akhir])
+            ->whereRaw(self::SELESAI.' > ?', [$awal])
+            ->orderBy('tanggal_mulai')
+            ->orderBy('jam_mulai')
+            ->get();
+    }
 
     public function kelola(Request $request)
     {
@@ -72,7 +73,7 @@ class PeminjamanController extends Controller
 
         $tab = $request->query('tab', 'pengajuan');
 
-        if (!in_array($tab, ['pengajuan', 'dipinjam', 'dikembalikan', 'ditolak'], true)) {
+        if (! in_array($tab, ['pengajuan', 'dipinjam', 'dikembalikan', 'ditolak'], true)) {
             $tab = 'pengajuan';
         }
 
@@ -84,7 +85,7 @@ class PeminjamanController extends Controller
         ]);
 
         // Karyawan dan TU hanya melihat pengajuan miliknya sendiri.
-        if (!$isAdmin) {
+        if (! $isAdmin) {
             $query->where('user_id', $user->id);
         }
 
@@ -128,10 +129,10 @@ class PeminjamanController extends Controller
 
         // Pencarian tidak membedakan huruf besar/kecil (PostgreSQL membedakannya kalau pakai LIKE biasa)
         if ($search) {
-            $kata = '%' . mb_strtolower($search) . '%';
+            $kata = '%'.mb_strtolower($search).'%';
             $query->where(function ($q) use ($kata) {
                 $q->whereRaw('LOWER(nama_aset) LIKE ?', [$kata])
-                  ->orWhereRaw('LOWER(deskripsi) LIKE ?', [$kata]);
+                    ->orWhereRaw('LOWER(deskripsi) LIKE ?', [$kata]);
             });
         }
 
@@ -218,7 +219,7 @@ class PeminjamanController extends Controller
         $namaAset = Aset::find($id)?->nama_aset ?? 'aset';
         Notifikasi::kirimKeAdmin(
             'Pengajuan peminjaman aset baru',
-            Auth::user()->name . ' mengajukan peminjaman ' . $namaAset . ' (' . $validated['jumlah_pinjam'] . ' unit).',
+            Auth::user()->name.' mengajukan peminjaman '.$namaAset.' ('.$validated['jumlah_pinjam'].' unit).',
             route('admin.dashboard'),
             'info'
         );
@@ -291,6 +292,8 @@ class PeminjamanController extends Controller
                 ]);
             }
 
+            $this->validateRoomDuration($ruangan, $validated);
+
             $this->assertRoomAvailable(
                 $ruangan,
                 $validated['tanggal_mulai'],
@@ -318,7 +321,7 @@ class PeminjamanController extends Controller
         $namaRuangan = Ruangan::find($id)?->nama_ruangan ?? 'ruangan';
         Notifikasi::kirimKeAdmin(
             'Pengajuan peminjaman ruangan baru',
-            Auth::user()->name . ' mengajukan peminjaman ' . $namaRuangan . '.',
+            Auth::user()->name.' mengajukan peminjaman '.$namaRuangan.'.',
             route('admin.dashboard'),
             'info'
         );
@@ -388,6 +391,13 @@ class PeminjamanController extends Controller
                         ]);
                     }
 
+                    $this->validateRoomDuration($ruangan, [
+                        'tanggal_mulai' => (string) $peminjaman->tanggal_mulai,
+                        'jam_mulai' => (string) $peminjaman->jam_mulai,
+                        'tanggal_selesai' => (string) $peminjaman->tanggal_selesai,
+                        'jam_selesai' => (string) $peminjaman->jam_selesai,
+                    ], 'status');
+
                     $this->assertRoomAvailable(
                         $ruangan,
                         $peminjaman->tanggal_mulai,
@@ -415,7 +425,7 @@ class PeminjamanController extends Controller
         if ($validated['status'] === 'DISETUJUI') {
             Notifikasi::kirim($p->user_id, 'Peminjaman disetujui', "Pengajuan peminjaman {$nama} Anda telah disetujui.", route('peminjaman.kelola', ['tab' => 'dipinjam']), 'sukses');
         } else {
-            Notifikasi::kirim($p->user_id, 'Peminjaman ditolak', "Pengajuan {$nama} ditolak. Alasan: " . $validated['alasan_penolakan'], route('peminjaman.kelola', ['tab' => 'ditolak']), 'tolak');
+            Notifikasi::kirim($p->user_id, 'Peminjaman ditolak', "Pengajuan {$nama} ditolak. Alasan: ".$validated['alasan_penolakan'], route('peminjaman.kelola', ['tab' => 'ditolak']), 'tolak');
         }
 
         return redirect()
@@ -461,7 +471,7 @@ class PeminjamanController extends Controller
         Notifikasi::kirim(
             $p->user_id,
             'Pengembalian dicatat',
-            'Pengembalian ' . ($p->aset?->nama_aset ?? $p->ruangan?->nama_ruangan) . ' telah dicatat. Terima kasih.',
+            'Pengembalian '.($p->aset?->nama_aset ?? $p->ruangan?->nama_ruangan).' telah dicatat. Terima kasih.',
             route('peminjaman.kelola', ['tab' => 'dikembalikan']),
             'sukses'
         );
@@ -505,7 +515,7 @@ class PeminjamanController extends Controller
         ?int $excludeId = null
     ) {
         $query = Peminjaman::where($kolom, $id)
-            ->whereIn('status', ['PENDING', 'DISETUJUI'])
+            ->where('status', 'DISETUJUI')
             ->where(function ($q) {
                 $q->whereNull('status_pengembalian')
                     ->orWhere('status_pengembalian', '!=', 'DIKEMBALIKAN');
@@ -515,10 +525,10 @@ class PeminjamanController extends Controller
             [$mulai, $selesai] = $jadwal;
 
             // Bentrok jika: mulai_lama < selesai_baru DAN selesai_lama > mulai_baru
-            $query->whereRaw(self::MULAI . ' < ?', [$this->waktu($selesai)])
-                  ->whereRaw(self::SELESAI . ' > ?', [$this->waktu($mulai)]);
+            $query->whereRaw(self::MULAI.' < ?', [$this->waktu($selesai)])
+                ->whereRaw(self::SELESAI.' > ?', [$this->waktu($mulai)]);
         } else {
-            $query->whereRaw(self::SELESAI . ' > ?', [$this->waktu(now())]);
+            $query->whereRaw(self::SELESAI.' > ?', [$this->waktu(now())]);
         }
 
         if ($excludeId !== null) {
@@ -548,10 +558,42 @@ class PeminjamanController extends Controller
 
         if ($jumlahDiminta > $stokTersedia) {
             throw ValidationException::withMessages([
-                'jumlah_pinjam' =>
-                    "Stok {$aset->nama_aset} tidak mencukupi untuk jadwal tersebut. "
-                    . "Stok total: {$aset->jumlah}, stok tersedia: "
-                    . max(0, $stokTersedia) . '.',
+                'jumlah_pinjam' => "Stok {$aset->nama_aset} tidak mencukupi untuk jadwal tersebut. "
+                    ."Stok total: {$aset->jumlah}, stok tersedia: "
+                    .max(0, $stokTersedia).'.',
+            ]);
+        }
+    }
+
+    /**
+     * Tolak peminjaman ruangan yang durasinya melebihi durasi_maksimal ruangan.
+     *
+     * @param  array{tanggal_mulai: string, jam_mulai: string, tanggal_selesai: string, jam_selesai: string}  $data
+     * @param  string  $errorKey  Nama field untuk pesan error (jam_selesai saat pengajuan, status saat persetujuan).
+     */
+    private function validateRoomDuration(Ruangan $ruangan, array $data, string $errorKey = 'jam_selesai'): void
+    {
+        if (! $ruangan->durasi_maksimal) {
+            return;
+        }
+
+        $mulai = Carbon::parse($this->gabung($data['tanggal_mulai'], $data['jam_mulai']));
+        $selesai = Carbon::parse($this->gabung($data['tanggal_selesai'], $data['jam_selesai']));
+
+        $durasiMenit = (int) $mulai->diffInMinutes($selesai);
+
+        $pengaliMenit = match ($ruangan->satuan_durasi) {
+            'MENIT' => 1,
+            'HARI' => 1440,
+            default => 60,
+        };
+        $batasMenit = (int) $ruangan->durasi_maksimal * $pengaliMenit;
+
+        if ($durasiMenit > $batasMenit) {
+            $satuan = strtolower($ruangan->satuan_durasi ?? 'jam');
+
+            throw ValidationException::withMessages([
+                $errorKey => "Durasi peminjaman melebihi batas maksimal ruangan ({$ruangan->durasi_maksimal} {$satuan}).",
             ]);
         }
     }
@@ -573,8 +615,7 @@ class PeminjamanController extends Controller
 
         if ($bentrok) {
             throw ValidationException::withMessages([
-                'tanggal_mulai' =>
-                    "Ruangan {$ruangan->nama_ruangan} sudah dipesan pada jadwal tersebut.",
+                'tanggal_mulai' => "Ruangan {$ruangan->nama_ruangan} sudah dipesan pada jadwal tersebut.",
             ]);
         }
     }
@@ -585,13 +626,13 @@ class PeminjamanController extends Controller
      */
     private function gabung(string $tanggal, string $jam): string
     {
-        return Carbon::parse($tanggal)->format('Y-m-d') . ' ' . Carbon::parse($jam)->format('H:i:s');
+        return Carbon::parse($tanggal)->format('Y-m-d').' '.Carbon::parse($jam)->format('H:i:s');
     }
 
     private function validatePeriod(array $data): void
     {
-        $mulai = strtotime($data['tanggal_mulai'] . ' ' . $data['jam_mulai']);
-        $selesai = strtotime($data['tanggal_selesai'] . ' ' . $data['jam_selesai']);
+        $mulai = strtotime($data['tanggal_mulai'].' '.$data['jam_mulai']);
+        $selesai = strtotime($data['tanggal_selesai'].' '.$data['jam_selesai']);
 
         if ($selesai <= $mulai) {
             throw ValidationException::withMessages([
@@ -626,7 +667,7 @@ class PeminjamanController extends Controller
             $bulan = now()->startOfMonth();
         }
 
-        $awal  = $bulan->copy()->startOfWeek()->toDateTimeString();
+        $awal = $bulan->copy()->startOfWeek()->toDateTimeString();
         $akhir = $bulan->copy()->endOfMonth()->endOfWeek()->toDateTimeString();
 
         $data = Peminjaman::with(['ruangan', 'user.karyawan.unit'])
@@ -636,26 +677,26 @@ class PeminjamanController extends Controller
                 $q->whereNull('status_pengembalian')
                     ->orWhere('status_pengembalian', '!=', 'DIKEMBALIKAN');
             })
-            ->whereRaw(self::MULAI . ' <= ?', [$akhir])
-            ->whereRaw(self::SELESAI . ' >= ?', [$awal])
+            ->whereRaw(self::MULAI.' <= ?', [$akhir])
+            ->whereRaw(self::SELESAI.' >= ?', [$awal])
             ->orderBy('tanggal_mulai')
             ->orderBy('jam_mulai')
             ->get();
 
         return response()->json([
             'events' => $data->map(function ($p) {
-                $tglMulai   = Carbon::parse($p->tanggal_mulai)->format('Y-m-d');
+                $tglMulai = Carbon::parse($p->tanggal_mulai)->format('Y-m-d');
                 $tglSelesai = Carbon::parse($p->tanggal_selesai)->format('Y-m-d');
 
                 return [
-                    'id'       => $p->id,
-                    'ruangan'  => $p->ruangan?->nama_ruangan ?? '-',
-                    'judul'    => $p->keperluan ?? 'Peminjaman ruangan',
+                    'id' => $p->id,
+                    'ruangan' => $p->ruangan?->nama_ruangan ?? '-',
+                    'judul' => $p->keperluan ?? 'Peminjaman ruangan',
                     'peminjam' => $p->user?->karyawan?->nama ?? $p->user?->name ?? '-',
-                    'unit'     => $p->user?->karyawan?->unit?->nama_unit ?? '-',
-                    'mulai'    => $tglMulai . 'T' . substr($p->jam_mulai, 0, 5),
-                    'selesai'  => $tglSelesai . 'T' . substr($p->jam_selesai, 0, 5),
-                    'status'   => $p->status,
+                    'unit' => $p->user?->karyawan?->unit?->nama_unit ?? '-',
+                    'mulai' => $tglMulai.'T'.substr($p->jam_mulai, 0, 5),
+                    'selesai' => $tglSelesai.'T'.substr($p->jam_selesai, 0, 5),
+                    'status' => $p->status,
                 ];
             })->values(),
         ]);

@@ -130,7 +130,7 @@
                 </div>
                 <div>
                     <label class="dk-label">Jam Pelaksanaan<span class="dk-req">*</span></label>
-                    <input type="time" name="jam_pelaksanaan" class="dk-control" value="{{ old('jam_pelaksanaan') }}" required>
+                    <x-input-jam name="jam_pelaksanaan" class="dk-control" value="{{ old('jam_pelaksanaan') }}" required />
                 </div>
                 <div class="dk-span-2">
                     <label class="dk-label">Lokasi<span class="dk-req">*</span></label>

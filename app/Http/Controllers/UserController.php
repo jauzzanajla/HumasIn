@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
-use App\Models\Peran;
 use App\Models\Karyawan;
+use App\Models\Peran;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
@@ -16,106 +16,154 @@ class UserController extends Controller
     | DAFTAR AKUN USER
     |--------------------------------------------------------------------------
     */
-public function index(Request $request)
-{
-    /*
-    |--------------------------------------------------------------------------
-    | DEFAULT
-    |--------------------------------------------------------------------------
-    | Tanpa pencarian:
-    | hanya tampilkan ADMIN dan TU ESELON II.
-    |
-    | Jika ada pencarian:
-    | KARYAWAN juga ikut dicari.
-    |--------------------------------------------------------------------------
-    */
+    public function index(Request $request)
+    {
+        /*
+        |--------------------------------------------------------------------------
+        | DEFAULT
+        |--------------------------------------------------------------------------
+        | Tanpa pencarian:
+        | hanya tampilkan ADMIN dan TU ESELON II.
+        |
+        | Jika ada pencarian:
+        | KARYAWAN juga ikut dicari.
+        |--------------------------------------------------------------------------
+        */
 
-    $query = User::with([
-        'karyawan.unit',
-        'karyawan.subunitOrganisasi',
-        'peran',
-    ]);
+        $query = User::with([
+            'karyawan.unit',
+            'karyawan.subunitOrganisasi',
+            'peran',
+        ]);
 
+        /*
+        |--------------------------------------------------------------------------
+        | SEARCH
+        |--------------------------------------------------------------------------
+        */
 
-    /*
-    |--------------------------------------------------------------------------
-    | SEARCH
-    |--------------------------------------------------------------------------
-    */
+        if ($request->filled('search')) {
 
-    if ($request->filled('search')) {
+            $search = trim($request->search);
 
-        $search = trim($request->search);
-
-        $query->where(function ($q) use ($search) {
-
-            /*
-            | Cari berdasarkan data user
-            */
-
-            $q->where('name', 'like', "%{$search}%")
-
-                ->orWhere(
-                    'email',
-                    'like',
-                    "%{$search}%"
-                )
-
+            $query->where(function ($q) use ($search) {
 
                 /*
-                | Cari berdasarkan karyawan
+                | Cari berdasarkan data user
                 */
 
-                ->orWhereHas(
-                    'karyawan',
-                    function ($karyawan) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
 
-                        $karyawan
-                            ->where(
-                                'nama',
-                                'like',
-                                "%{$search}%"
-                            )
-                            ->orWhere(
-                                'nip',
+                    ->orWhere(
+                        'email',
+                        'like',
+                        "%{$search}%"
+                    )
+
+                    /*
+                    | Cari berdasarkan karyawan
+                    */
+
+                    ->orWhereHas(
+                        'karyawan',
+                        function ($karyawan) use ($search) {
+
+                            $karyawan
+                                ->where(
+                                    'nama',
+                                    'like',
+                                    "%{$search}%"
+                                )
+                                ->orWhere(
+                                    'nip',
+                                    'like',
+                                    "%{$search}%"
+                                );
+
+                        }
+                    )
+
+                    /*
+                    | Cari berdasarkan role
+                    */
+
+                    ->orWhereHas(
+                        'peran',
+                        function ($peran) use ($search) {
+
+                            $peran->where(
+                                'nama_peran',
                                 'like',
                                 "%{$search}%"
                             );
 
-                    }
-                )
+                        }
+                    );
 
+            });
 
-                /*
-                | Cari berdasarkan role
-                */
+        } elseif (! $request->filled('role')) {
 
-                ->orWhereHas(
-                    'peran',
-                    function ($peran) use ($search) {
+            /*
+            |--------------------------------------------------------------------------
+            | TANPA SEARCH DAN TANPA FILTER ROLE
+            |--------------------------------------------------------------------------
+            | Hanya ADMIN dan TU ESELON II.
+            | Jika filter role dipilih, batasan default ini tidak dipakai agar
+            | peran lain (mis. KARYAWAN) tetap bisa ditampilkan.
+            |--------------------------------------------------------------------------
+            */
 
-                        $peran->where(
-                            'nama_peran',
-                            'like',
-                            "%{$search}%"
-                        );
+            $query->whereHas(
+                'peran',
+                function ($q) {
 
-                    }
-                );
+                    $q->whereIn(
+                        'kode_peran',
+                        [
+                            'ADMIN',
+                            'TU_ESELON_II',
+                        ]
+                    );
 
-        });
+                }
+            );
 
-    } else {
+        }
 
         /*
         |--------------------------------------------------------------------------
-        | TANPA SEARCH
-        |--------------------------------------------------------------------------
-        | Hanya ADMIN dan TU ESELON II.
+        | FILTER ROLE
         |--------------------------------------------------------------------------
         */
 
-        $query->whereHas(
+        if ($request->filled('role')) {
+
+            $query->where(
+                'id_peran',
+                $request->role
+            );
+
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | DATA
+        |--------------------------------------------------------------------------
+        */
+
+        $users = $query
+            ->orderBy('name')
+            ->paginate(10)
+            ->withQueryString();
+
+        /*
+        |--------------------------------------------------------------------------
+        | TOTAL AKUN YANG DITAMPILKAN DEFAULT
+        |--------------------------------------------------------------------------
+        */
+
+        $totalUsers = User::whereHas(
             'peran',
             function ($q) {
 
@@ -128,90 +176,36 @@ public function index(Request $request)
                 );
 
             }
-        );
+        )->count();
 
-    }
+        /*
+        |--------------------------------------------------------------------------
+        | ROLE FILTER
+        |--------------------------------------------------------------------------
+        */
 
-
-    /*
-    |--------------------------------------------------------------------------
-    | FILTER ROLE
-    |--------------------------------------------------------------------------
-    */
-
-    if ($request->filled('role')) {
-
-        $query->where(
-            'id_peran',
-            $request->role
-        );
-
-    }
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | DATA
-    |--------------------------------------------------------------------------
-    */
-
-    $users = $query
-        ->orderBy('name')
-        ->paginate(10)
-        ->withQueryString();
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | TOTAL AKUN YANG DITAMPILKAN DEFAULT
-    |--------------------------------------------------------------------------
-    */
-
-    $totalUsers = User::whereHas(
-        'peran',
-        function ($q) {
-
-            $q->whereIn(
-                'kode_peran',
-                [
-                    'ADMIN',
-                    'TU_ESELON_II',
-                ]
-            );
-
-        }
-    )->count();
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | ROLE FILTER
-    |--------------------------------------------------------------------------
-    */
-
-    $roles = Peran::whereIn(
-        'kode_peran',
-        [
-            'KARYAWAN',
-            'ADMIN',
-            'TU_ESELON_II',
-        ]
-    )
-    ->where('aktif', true)
-    ->orderBy('id')
-    ->get();
-
-
-    return view(
-        'users.index',
-        compact(
-            'users',
-            'totalUsers',
-            'roles'
+        $roles = Peran::whereIn(
+            'kode_peran',
+            [
+                'SUPER_ADMIN',
+                'KARYAWAN',
+                'ADMIN',
+                'TU_ESELON_II',
+            ]
         )
-    );
-}
+            ->where('aktif', true)
+            ->orderBy('id')
+            ->get();
 
+        return view(
+            'users.index',
+            compact(
+                'users',
+                'totalUsers',
+                'roles'
+            )
+        );
+    }
 
     /*
     |--------------------------------------------------------------------------
@@ -231,11 +225,10 @@ public function index(Request $request)
             'unit',
             'subunitOrganisasi',
         ])
-        ->where('aktif', true)
-        ->whereDoesntHave('user')
-        ->orderBy('nama')
-        ->get();
-
+            ->where('aktif', true)
+            ->whereDoesntHave('user')
+            ->orderBy('nama')
+            ->get();
 
         /*
         |--------------------------------------------------------------------------
@@ -250,10 +243,9 @@ public function index(Request $request)
             'ADMIN',
             'TU_ESELON_II',
         ])
-        ->where('aktif', true)
-        ->orderBy('id')
-        ->get();
-
+            ->where('aktif', true)
+            ->orderBy('id')
+            ->get();
 
         return view(
             'users.create',
@@ -264,63 +256,62 @@ public function index(Request $request)
         );
     }
 
-
     /*
     |--------------------------------------------------------------------------
     | SEARCH KARYAWAN
     |--------------------------------------------------------------------------
     */
 
- public function searchKaryawan(Request $request)
-{
-    $keyword = trim($request->get('q', ''));
+    public function searchKaryawan(Request $request)
+    {
+        $keyword = trim($request->get('q', ''));
 
-    if ($keyword === '') {
-        return response()->json([]);
+        if ($keyword === '') {
+            return response()->json([]);
+        }
+
+        $karyawan = Karyawan::with([
+            'unit',
+            'user.peran',
+        ])
+            ->where('aktif', true)
+            ->where(function ($query) use ($keyword) {
+
+                $query->where(
+                    'nama',
+                    'like',
+                    "%{$keyword}%"
+                )
+                    ->orWhere(
+                        'nip',
+                        'like',
+                        "%{$keyword}%"
+                    );
+
+            })
+            ->orderBy('nama')
+            ->limit(10)
+            ->get();
+
+        $hasil = $karyawan->map(function ($pegawai) {
+
+            return [
+                'id' => $pegawai->id,
+                'nama' => $pegawai->nama,
+                'nip' => $pegawai->nip,
+                'unit' => $pegawai->unit?->nama_unit ?? '-',
+
+                'sudah_punya_akun' => $pegawai->user !== null,
+
+                'user_id' => $pegawai->user?->id,
+
+                'role' => $pegawai->user?->peran?->nama_peran,
+            ];
+
+        })->values();
+
+        return response()->json($hasil);
     }
-
-    $karyawan = Karyawan::with([
-        'unit',
-        'user.peran',
-    ])
-        ->where('aktif', true)
-        ->where(function ($query) use ($keyword) {
-
-            $query->where(
-                'nama',
-                'like',
-                "%{$keyword}%"
-            )
-            ->orWhere(
-                'nip',
-                'like',
-                "%{$keyword}%"
-            );
-
-        })
-        ->orderBy('nama')
-        ->limit(10)
-        ->get();
-
-    $hasil = $karyawan->map(function ($pegawai) {
-
-        return [
-            'id' => $pegawai->id,
-            'nama' => $pegawai->nama,
-            'nip' => $pegawai->nip,
-            'unit' => $pegawai->unit?->nama_unit ?? '-',
-
-            'sudah_punya_akun' => $pegawai->user !== null,
-
-            'user_id' => $pegawai->user?->id,
-
-            'role' => $pegawai->user?->peran?->nama_peran,
-        ];
-
-    })->values();
-
-    return response()->json($hasil);
-}
 
     /*
     |--------------------------------------------------------------------------
@@ -374,38 +365,27 @@ public function index(Request $request)
 
         ], [
 
-            'karyawan_id.required' =>
-                'Karyawan wajib dipilih.',
+            'karyawan_id.required' => 'Karyawan wajib dipilih.',
 
-            'karyawan_id.unique' =>
-                'Karyawan tersebut sudah memiliki akun.',
+            'karyawan_id.unique' => 'Karyawan tersebut sudah memiliki akun.',
 
-            'id_peran.required' =>
-                'Role wajib dipilih.',
+            'id_peran.required' => 'Role wajib dipilih.',
 
-            'id_peran.exists' =>
-                'Role tidak valid.',
+            'id_peran.exists' => 'Role tidak valid.',
 
-            'email.required' =>
-                'Email wajib diisi.',
+            'email.required' => 'Email wajib diisi.',
 
-            'email.email' =>
-                'Format email tidak valid.',
+            'email.email' => 'Format email tidak valid.',
 
-            'email.unique' =>
-                'Email sudah digunakan.',
+            'email.unique' => 'Email sudah digunakan.',
 
-            'password.required' =>
-                'Password wajib diisi.',
+            'password.required' => 'Password wajib diisi.',
 
-            'password.min' =>
-                'Password minimal 8 karakter.',
+            'password.min' => 'Password minimal 8 karakter.',
 
-            'password.confirmed' =>
-                'Konfirmasi password tidak sesuai.',
+            'password.confirmed' => 'Konfirmasi password tidak sesuai.',
 
         ]);
-
 
         $karyawan = Karyawan::where(
             'aktif',
@@ -413,7 +393,6 @@ public function index(Request $request)
         )->findOrFail(
             $validated['karyawan_id']
         );
-
 
         User::create([
 
@@ -431,7 +410,6 @@ public function index(Request $request)
 
         ]);
 
-
         return redirect()
             ->route('users.index')
             ->with(
@@ -439,7 +417,6 @@ public function index(Request $request)
                 'Akun berhasil dibuat.'
             );
     }
-
 
     /*
     |--------------------------------------------------------------------------
@@ -451,7 +428,6 @@ public function index(Request $request)
     {
         abort(404);
     }
-
 
     /*
     |--------------------------------------------------------------------------
@@ -482,13 +458,11 @@ public function index(Request $request)
             404
         );
 
-
         $user->load([
             'karyawan.unit',
             'karyawan.subunitOrganisasi',
             'peran',
         ]);
-
 
         /*
         |--------------------------------------------------------------------------
@@ -501,10 +475,9 @@ public function index(Request $request)
             'ADMIN',
             'TU_ESELON_II',
         ])
-        ->where('aktif', true)
-        ->orderBy('id')
-        ->get();
-
+            ->where('aktif', true)
+            ->orderBy('id')
+            ->get();
 
         return view(
             'users.edit',
@@ -514,7 +487,6 @@ public function index(Request $request)
             )
         );
     }
-
 
     /*
     |--------------------------------------------------------------------------
@@ -547,7 +519,6 @@ public function index(Request $request)
 
             404
         );
-
 
         $validated = $request->validate([
 
@@ -591,29 +562,21 @@ public function index(Request $request)
 
         ], [
 
-            'id_peran.required' =>
-                'Role wajib dipilih.',
+            'id_peran.required' => 'Role wajib dipilih.',
 
-            'id_peran.exists' =>
-                'Role tidak valid.',
+            'id_peran.exists' => 'Role tidak valid.',
 
-            'email.required' =>
-                'Email wajib diisi.',
+            'email.required' => 'Email wajib diisi.',
 
-            'email.email' =>
-                'Format email tidak valid.',
+            'email.email' => 'Format email tidak valid.',
 
-            'email.unique' =>
-                'Email sudah digunakan.',
+            'email.unique' => 'Email sudah digunakan.',
 
-            'password.min' =>
-                'Password minimal 8 karakter.',
+            'password.min' => 'Password minimal 8 karakter.',
 
-            'password.confirmed' =>
-                'Konfirmasi password tidak sesuai.',
+            'password.confirmed' => 'Konfirmasi password tidak sesuai.',
 
         ]);
-
 
         /*
         |--------------------------------------------------------------------------
@@ -629,7 +592,6 @@ public function index(Request $request)
 
         ];
 
-
         /*
         |--------------------------------------------------------------------------
         | Password hanya diubah jika diisi
@@ -637,7 +599,7 @@ public function index(Request $request)
         */
 
         if (
-            !empty(
+            ! empty(
                 $validated['password']
             )
         ) {
@@ -648,7 +610,6 @@ public function index(Request $request)
                 );
 
         }
-
 
         /*
         |--------------------------------------------------------------------------
@@ -663,9 +624,7 @@ public function index(Request $request)
 
         }
 
-
         $user->update($data);
-
 
         return redirect()
             ->route('users.index')
@@ -674,7 +633,6 @@ public function index(Request $request)
                 'Akun berhasil diperbarui.'
             );
     }
-
 
     /*
     |--------------------------------------------------------------------------
@@ -705,9 +663,7 @@ public function index(Request $request)
             404
         );
 
-
         $user->delete();
-
 
         return redirect()
             ->route('users.index')
