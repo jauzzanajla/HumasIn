@@ -1,4 +1,4 @@
-<aside class="sidebar">
+<aside class="sidebar" id="appSidebar">
     <style>
         .sidebar {
             position: fixed;
@@ -6,13 +6,16 @@
             left: 12px;
             width: 250px;
             height: calc(100vh - 24px);
-            background: #ffffff;
+            background: rgba(255, 255, 255, .82);
+            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, .9);
             border-radius: 28px;
             display: flex;
             flex-direction: column;
             z-index: 1000;
             font-family: 'Poppins', 'Inter', sans-serif;
-            box-shadow: 0 10px 40px rgba(47, 109, 240, .10), 0 1px 3px rgba(0, 0, 0, .04);
+            box-shadow: 0 14px 44px rgba(91, 76, 196, .14), 0 1px 3px rgba(0, 0, 0, .04);
             overflow: hidden;
         }
 
@@ -26,10 +29,15 @@
             font-size: 21px;
             font-weight: 700;
             letter-spacing: -.5px;
-            color: #1c2a78;
+            color: #2a2660;
         }
 
-        .brand-name span { color: #c2185b; }
+        .brand-name .brand-accent {
+            background: linear-gradient(135deg, #f2559b, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
 
         .sidebar-content {
             flex: 1;
@@ -45,7 +53,7 @@
             font-size: 10px;
             font-weight: 700;
             letter-spacing: 1.2px;
-            color: #6b7a90;
+            color: #9a8fd6;
         }
 
         .sidebar-link,
@@ -70,23 +78,23 @@
 
         .sidebar-link:hover,
         .sidebar-dropdown-toggle:hover {
-            background: #f0f5ff;
-            color: #2f6df0;
+            background: #f3f0ff;
+            color: #6d5bd0;
         }
 
         /* Item aktif: pill biru solid */
         .sidebar-link.active {
-            background: #2f6df0;
+            background: linear-gradient(135deg, #8b7bf7 0%, #4f8bff 100%);
             color: #ffffff;
             font-weight: 700;
-            box-shadow: 0 6px 16px rgba(47, 109, 240, .32);
+            box-shadow: 0 8px 18px rgba(108, 99, 246, .35);
         }
 
-        .sidebar-link.active:hover { background: #2a62dc; color: #ffffff; }
+        .sidebar-link.active:hover { background: linear-gradient(135deg, #7c6cf6 0%, #3f7cf5 100%); color: #ffffff; }
 
         /* Dropdown yang sedang terbuka di halaman aktif: tint biru */
         .sidebar-dropdown-toggle { justify-content: space-between; }
-        .sidebar-dropdown-toggle.active { background: #e8f0ff; color: #2f6df0; font-weight: 700; }
+        .sidebar-dropdown-toggle.active { background: linear-gradient(135deg, #efeaff 0%, #e6efff 100%); color: #5b4bc9; font-weight: 700; }
 
         .sidebar-arrow {
             display: grid;
@@ -97,7 +105,7 @@
             transition: transform .2s ease;
         }
         .sidebar-arrow svg { width: 14px; height: 14px; }
-        .sidebar-dropdown-toggle.active .sidebar-arrow { color: #2f6df0; }
+        .sidebar-dropdown-toggle.active .sidebar-arrow { color: #6d5bd0; }
         .sidebar-dropdown.open .sidebar-arrow { transform: rotate(180deg); }
 
         .sidebar-dropdown-menu {
@@ -105,7 +113,7 @@
             flex-direction: column;
             margin: 4px 0 6px 22px;
             padding-left: 12px;
-            border-left: 2px solid #e1ebff;
+            border-left: 2px solid #ddd5ff;
         }
         .sidebar-dropdown.open .sidebar-dropdown-menu { display: flex; }
 
@@ -123,23 +131,33 @@
             color: #556274;
             transition: background .2s ease, color .2s ease;
         }
-        .sidebar-dropdown-menu a:hover { background: #f0f5ff; color: #2f6df0; }
-        .sidebar-dropdown-menu a.active { background: #e8f0ff; color: #2f6df0; font-weight: 700; }
+        .sidebar-dropdown-menu a:hover { background: #f3f0ff; color: #6d5bd0; }
+        .sidebar-dropdown-menu a.active { background: linear-gradient(135deg, #8b7bf7 0%, #4f8bff 100%); color: #ffffff; font-weight: 700; box-shadow: 0 6px 14px rgba(108, 99, 246, .28); }
 
         .sidebar-content::-webkit-scrollbar { width: 4px; }
-        .sidebar-content::-webkit-scrollbar-thumb { background: #d5e3ff; border-radius: 10px; }
+        .sidebar-content::-webkit-scrollbar-thumb { background: #ddd5ff; border-radius: 10px; }
 
-        @media (max-width: 900px) {
-            .sidebar { width: 220px; }
-        }
-        .sidebar-badge { margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; display: inline-grid; place-items: center; border-radius: 999px; background: #ff3b30; color: #fff; font-size: 11px; font-weight: 700; }
-        .sidebar-link.active .sidebar-badge { background: #fff; color: #2f6df0; }
+        .sidebar-brand-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .sidebar-close { width: 34px; height: 34px; display: none; place-items: center; flex-shrink: 0; border: 0; border-radius: 50%; background: #efeaff; color: #5b4bc9; cursor: pointer; }
+        .sidebar-close:hover { background: #e4dcff; }
+        @media (max-width: 1024px) { .sidebar-close { display: grid; } }
+        .sidebar-badge { margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; display: inline-grid; place-items: center; border-radius: 999px; background: linear-gradient(135deg, #ff9ad5, #f2559b); color: #fff; font-size: 11px; font-weight: 700; }
+        .sidebar-link.active .sidebar-badge { background: #fff; color: #6d5bd0; }
     </style>
 
     <div class="sidebar-brand">
-        <a href="{{ route('dashboard') }}" class="brand-name">
-            Humas<span>In</span>
-        </a>
+        <div class="sidebar-brand-row">
+            <a href="{{ route('dashboard') }}" class="brand-name">
+                Humas<span class="brand-accent">In</span>
+            </a>
+            <button type="button" class="sidebar-close" onclick="toggleSidebar(false)" aria-label="Tutup menu" title="Tutup menu">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+        </div>
+
+        @auth
+            @include('layouts.global-search')
+        @endauth
     </div>
 
     <div class="sidebar-content">
@@ -203,9 +221,21 @@
             </div>
 
             {{-- Event & Kalender --}}
-            <a href="{{ route('event.index') }}" class="sidebar-link {{ request()->routeIs('event.*') ? 'active' : '' }}">
-                Event & Kalender
-            </a>
+            @php
+                $kalenderActive = request()->routeIs('event.*');
+                $eventActive = request()->routeIs('dukungan.*');
+                $eventOpen = $kalenderActive || $eventActive;
+            @endphp
+            <div class="sidebar-dropdown {{ $eventOpen ? 'open' : '' }}">
+                <button type="button" class="sidebar-dropdown-toggle {{ $eventOpen ? 'active' : '' }}" onclick="toggleSidebarDropdown(this)" aria-expanded="{{ $eventOpen ? 'true' : 'false' }}">
+                    <span>Event & Kalender</span>
+                    <span class="sidebar-arrow">{!! $chevron !!}</span>
+                </button>
+                <div class="sidebar-dropdown-menu">
+                    <a href="{{ route('dukungan.index') }}" class="{{ $eventActive ? 'active' : '' }}">Event</a>
+                    <a href="{{ route('event.index') }}" class="{{ $kalenderActive ? 'active' : '' }}">Kalender</a>
+                </div>
+            </div>
         </div>
 
         {{-- HUMAS --}}

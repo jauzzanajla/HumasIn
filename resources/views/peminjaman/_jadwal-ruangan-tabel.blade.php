@@ -42,7 +42,7 @@
                     data-status="{{ $p->status }}"
                     data-berlangsung="{{ $p->berlangsung ? '1' : '0' }}"
                     data-cari="{{ mb_strtolower($namaRuang . ' ' . $peminjam . ' ' . $unit . ' ' . $acara) }}"
-                    style="border-bottom:1px solid #f1f3f6;">
+                    style="border-bottom:1px solid #eeeaff;">
 
                     <td style="{{ $tdStyle }}">
                         <div style="font-weight:700;color:#111827;">{{ $namaRuang }}</div>
@@ -59,7 +59,7 @@
                     </td>
 
                     <td style="{{ $tdStyle }}white-space:nowrap;color:#374151;font-weight:600;">
-                        {{ $mulai->format('H:i') }} {{ $sehari ? '–' : '→' }} {{ $selesai->format('H:i') }}
+                        {{ $mulai->format('H:i') }} {{ $sehari ? '–' : ' ' }} {{ $selesai->format('H:i') }}
                     </td>
 
                     <td style="{{ $tdStyle }}">

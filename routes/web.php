@@ -256,9 +256,6 @@ Route::middleware(['auth', 'no-cache'])->group(function () {
         Route::post('/peminjaman/ruangan/{id}/ajukan', [PeminjamanController::class, 'storeRuangan'])
             ->name('peminjaman.ruangan.store');
 
-        Route::get('/peminjaman/jadwal-ruangan', [PeminjamanController::class, 'jadwalRuanganJson'])
-            ->name('peminjaman.jadwal');
-
         Route::get('/peminjaman/jadwal-kalender', [PeminjamanController::class, 'jadwalKalenderJson'])
             ->name('peminjaman.jadwal.kalender');
     });

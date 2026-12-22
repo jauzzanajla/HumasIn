@@ -8,8 +8,8 @@
 
 <style>
     .nf-page {
-        --nf-accent: #4E8BBC; --nf-accent-soft: rgba(78,139,188,.12);
-        --nf-text: #1d1d1f; --nf-muted: #6e6e73; --nf-line: rgba(0,0,0,.08);
+        --nf-accent: #6c63f6; --nf-accent-soft: rgba(108,99,246,.12);
+        --nf-text: #1d1d1f; --nf-muted: #55556a; --nf-line: rgba(0,0,0,.08);
         --nf-shadow: 0 1px 3px rgba(0,0,0,.04), 0 6px 20px rgba(0,0,0,.04);
         max-width: 900px; margin: 0 auto; color: var(--nf-text);
         font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif;
@@ -27,10 +27,10 @@
     .nf-page .nf-btn-ok { background: var(--nf-accent); color: #fff; } .nf-page .nf-btn-ok:hover { filter: brightness(1.07); }
     .nf-page .nf-btn-no { background: rgba(255,59,48,.1); color: #c9342a; } .nf-page .nf-btn-no:hover { background: rgba(255,59,48,.18); }
 
-    .nf-page .nf-tabs { display: inline-flex; gap: 2px; padding: 3px; margin-bottom: 16px; border-radius: 11px; background: rgba(120,120,128,.12); }
+    .nf-page .nf-tabs { display: inline-flex; gap: 2px; padding: 3px; margin-bottom: 16px; border-radius: 11px; background: rgba(108,99,246,.14); }
     .nf-page .nf-tab { padding: 7px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--nf-muted); text-decoration: none; }
     .nf-page .nf-tab.active { background: #fff; color: var(--nf-text); box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 0 0 .5px rgba(0,0,0,.04); }
-    .nf-page .nf-tab b { margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: var(--nf-accent-soft); color: #3b7aab; font-size: 11px; }
+    .nf-page .nf-tab b { margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: var(--nf-accent-soft); color: #5b4bc9; font-size: 11px; }
 
     .nf-page .nf-card { background: #fff; border: 1px solid var(--nf-line); border-radius: 16px; box-shadow: var(--nf-shadow); overflow: visible; margin-bottom: 20px; }
     
@@ -45,8 +45,8 @@
     }
     .nf-page .nf-item:last-child { border-bottom: 0; }
     .nf-page .nf-item:hover { background: #f8fafc; }
-    .nf-page .nf-item.unread { background: rgba(78,139,188,.04); }
-    .nf-page .nf-item.unread:hover { background: rgba(78,139,188,.08); }
+    .nf-page .nf-item.unread { background: rgba(108,99,246,.04); }
+    .nf-page .nf-item.unread:hover { background: rgba(108,99,246,.08); }
 
     .nf-page .nf-checkbox { 
         width: 18px; 
@@ -78,7 +78,7 @@
         cursor: pointer; 
         display: grid; 
         place-items: center; 
-        color: #6e6e73; 
+        color: #55556a; 
         transition: background .15s ease; 
     }
     .nf-dots-btn:hover { background: rgba(0,0,0,.06); color: #1d1d1f; }
@@ -127,7 +127,7 @@
     .nf-menu .text-danger:hover { background: rgba(255,59,48,.08); color: #c9342a; }
 
     .nf-page .nf-empty { padding: 60px 20px; text-align: center; color: var(--nf-muted); font-size: 13px; }
-    .nf-page .nf-empty svg { width: 40px; height: 40px; color: #c7c7cc; margin-bottom: 10px; }
+    .nf-page .nf-empty svg { width: 40px; height: 40px; color: #c3b9f3; margin-bottom: 10px; }
     .nf-page .nf-empty strong { display: block; font-size: 15px; color: var(--nf-text); margin-bottom: 4px; }
     .nf-page .nf-foot { margin-top: 20px; display: flex; justify-content: center; }
 </style>

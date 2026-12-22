@@ -8,11 +8,11 @@
 
 <style>
     .kw-page {
-        --kw-accent: #4E8BBC;
-        --kw-accent-soft: rgba(78, 139, 188, .12);
+        --kw-accent: #6c63f6;
+        --kw-accent-soft: rgba(108,99,246, .12);
         --kw-text: #1d1d1f;
-        --kw-muted: #6e6e73;
-        --kw-line: rgba(0, 0, 0, .07);
+        --kw-muted: #55556a;
+        --kw-line: rgba(76,60,190,.13);
         --kw-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.04);
 
         max-width: 1280px; margin: 0 auto; color: var(--kw-text);
@@ -28,14 +28,14 @@
 
     .kw-page .kw-btn-primary {
         display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; border: 0;
-        background: linear-gradient(180deg, #5b98c8, #4E8BBC); color: #fff; font: inherit; font-size: 13px; font-weight: 600;
-        box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 6px 16px rgba(78,139,188,.28), inset 0 1px 0 rgba(255,255,255,.25);
+        background: linear-gradient(135deg, #8b7bf7, #4f8bff); color: #fff; font: inherit; font-size: 13px; font-weight: 600;
+        box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 6px 16px rgba(108,99,246,.28), inset 0 1px 0 rgba(255,255,255,.25);
         transition: transform .15s ease, filter .15s ease; cursor: pointer;
     }
     .kw-page .kw-btn-primary:hover { filter: brightness(1.05); transform: translateY(-1px); }
 
     /* Tab (segmented control) */
-    .kw-page .kw-tabs { display: inline-flex; gap: 2px; padding: 3px; margin-bottom: 20px; border-radius: 11px; background: rgba(120,120,128,.12); }
+    .kw-page .kw-tabs { display: inline-flex; gap: 2px; padding: 3px; margin-bottom: 20px; border-radius: 11px; background: rgba(108,99,246,.14); }
     .kw-page .kw-tab {
         padding: 7px 22px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--kw-muted);
         transition: background .15s, color .15s, box-shadow .15s;
@@ -49,18 +49,18 @@
     .kw-page .kw-panel-title { font-size: 15px; font-weight: 700; letter-spacing: -.01em; margin: 0; }
     .kw-page .kw-count {
         display: inline-flex; align-items: center; padding: 3px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
-        background: var(--kw-accent-soft); color: #3b7aab;
+        background: var(--kw-accent-soft); color: #5b4bc9;
     }
 
     .kw-page .kw-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 14px 20px 16px; border-bottom: 1px solid var(--kw-line); }
     .kw-page .kw-search { position: relative; flex: 1; min-width: 260px; }
-    .kw-page .kw-search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: #8e8e93; pointer-events: none; }
+    .kw-page .kw-search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: #7a70c8; pointer-events: none; }
     .kw-page .kw-input {
         width: 100%; height: 38px; padding: 0 14px 0 36px; border-radius: 10px; border: 1px solid transparent;
-        background: rgba(120,120,128,.1); color: var(--kw-text); font: inherit; font-size: 13px; outline: none;
+        background: rgba(108,99,246,.12); color: var(--kw-text); font: inherit; font-size: 13px; outline: none;
         transition: background .15s, box-shadow .15s, border-color .15s;
     }
-    .kw-page .kw-input::placeholder { color: #8e8e93; }
+    .kw-page .kw-input::placeholder { color: #7a70c8; }
     .kw-page .kw-input:focus { background: #fff; border-color: var(--kw-accent); box-shadow: 0 0 0 4px var(--kw-accent-soft); }
 
     .kw-page .kw-btn {
@@ -70,9 +70,9 @@
     .kw-page .kw-btn:hover { filter: brightness(1.06); }
     .kw-page .kw-btn-ghost {
         display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 0 16px; border-radius: 10px; border: 0;
-        background: rgba(120,120,128,.1); color: #3a3a3c; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: background .15s;
+        background: rgba(108,99,246,.12); color: #3a3a3c; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: background .15s;
     }
-    .kw-page .kw-btn-ghost:hover { background: rgba(120,120,128,.18); }
+    .kw-page .kw-btn-ghost:hover { background: rgba(108,99,246,.22); }
 
     /* Tabel */
     .kw-page .kw-table-wrap { overflow-x: auto; }
@@ -80,20 +80,20 @@
     .kw-page .kw-table.kw-wide { min-width: 1100px; }
     .kw-page .kw-table.kw-narrow { min-width: 640px; }
     .kw-page .kw-table thead th {
-        padding: 12px 20px; text-align: left; background: #fafafc; font-size: 11px; font-weight: 600;
+        padding: 12px 20px; text-align: left; background: #f6f3ff; font-size: 11px; font-weight: 600;
         letter-spacing: .06em; text-transform: uppercase; color: var(--kw-muted); border-bottom: 1px solid var(--kw-line); white-space: nowrap;
     }
     .kw-page .kw-table tbody td { padding: 14px 20px; vertical-align: middle; border-bottom: 1px solid var(--kw-line); font-size: 13px; }
     .kw-page .kw-table tbody tr:last-child td { border-bottom: 0; }
     .kw-page .kw-table tbody tr { transition: background .15s; }
-    .kw-page .kw-table tbody tr:hover { background: #f7f9fc; }
+    .kw-page .kw-table tbody tr:hover { background: #f7f5ff; }
     .kw-page .kw-center { text-align: center !important; }
 
     .kw-page .kw-no { color: var(--kw-muted); font-variant-numeric: tabular-nums; }
     .kw-page .kw-mono { font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: .01em; }
     .kw-page .kw-muted { color: var(--kw-muted); }
     .kw-page .kw-person { display: flex; align-items: center; gap: 12px; }
-    .kw-page .kw-avatar { width: 34px; height: 34px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; background: #C2E1FC; color: #2b5c8f; font-size: 12px; font-weight: 700; }
+    .kw-page .kw-avatar { width: 34px; height: 34px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; background: #e4ddff; color: #4b3bb0; font-size: 12px; font-weight: 700; }
     .kw-page .kw-name { font-weight: 600; letter-spacing: -.005em; }
 
     .kw-page .kw-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
@@ -103,12 +103,12 @@
 
     .kw-page .kw-actions { display: inline-flex; align-items: center; gap: 4px; }
     .kw-page .kw-act { display: inline-block; padding: 6px 12px; border-radius: 8px; border: 0; background: transparent; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; transition: background .15s; }
-    .kw-page .kw-act-detail { color: #3a3a3c; } .kw-page .kw-act-detail:hover { background: rgba(120,120,128,.14); }
-    .kw-page .kw-act-edit   { color: #3b7aab; } .kw-page .kw-act-edit:hover   { background: var(--kw-accent-soft); }
+    .kw-page .kw-act-detail { color: #3a3a3c; } .kw-page .kw-act-detail:hover { background: rgba(108,99,246,.17); }
+    .kw-page .kw-act-edit   { color: #5b4bc9; } .kw-page .kw-act-edit:hover   { background: var(--kw-accent-soft); }
     .kw-page .kw-act-del    { color: #c9342a; } .kw-page .kw-act-del:hover    { background: rgba(255,59,48,.12); }
 
     .kw-page .kw-empty { padding: 64px 20px !important; text-align: center; color: var(--kw-muted); font-size: 13px; }
-    .kw-page .kw-foot { display: flex; justify-content: flex-end; padding: 14px 20px; border-top: 1px solid var(--kw-line); background: #fafafc; }
+    .kw-page .kw-foot { display: flex; justify-content: flex-end; padding: 14px 20px; border-top: 1px solid var(--kw-line); background: #f6f3ff; }
 
     /* Modal hapus */
     .kw-page .kw-modal {

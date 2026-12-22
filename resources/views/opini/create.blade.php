@@ -8,8 +8,8 @@
 
 <style>
     .oc-page {
-        --oc-accent: #4E8BBC; --oc-accent-soft: rgba(78,139,188,.12);
-        --oc-text: #1d1d1f; --oc-muted: #6e6e73; --oc-line: rgba(0,0,0,.07);
+        --oc-accent: #6c63f6; --oc-accent-soft: rgba(108,99,246,.12);
+        --oc-text: #1d1d1f; --oc-muted: #55556a; --oc-line: rgba(76,60,190,.13);
         --oc-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.04);
         max-width: 960px; margin: 0 auto; color: var(--oc-text);
         font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif;
@@ -17,7 +17,7 @@
     }
     .oc-page *, .oc-page *::before, .oc-page *::after { box-sizing: border-box; }
 
-    .oc-page .oc-back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 20px; font-size: 13px; font-weight: 500; color: #3b7aab; }
+    .oc-page .oc-back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 20px; font-size: 13px; font-weight: 500; color: #5b4bc9; }
     .oc-page .oc-back:hover { opacity: .7; }
     .oc-page .oc-back svg { width: 16px; height: 16px; }
 
@@ -26,7 +26,7 @@
     .oc-page .oc-title { font-size: 17px; font-weight: 700; letter-spacing: -.015em; margin: 0 0 3px; }
     .oc-page .oc-sub { font-size: 13px; color: var(--oc-muted); margin: 0; }
     .oc-page .oc-body { padding: 32px; }
-    .oc-page .oc-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 18px 32px; border-top: 1px solid var(--oc-line); background: #fafafc; }
+    .oc-page .oc-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 18px 32px; border-top: 1px solid var(--oc-line); background: #f6f3ff; }
 
     .oc-page .oc-alert { margin-bottom: 24px; padding: 12px 16px; border-radius: 12px; background: rgba(255,59,48,.08); border: 1px solid rgba(255,59,48,.18); color: #b42318; font-size: 13px; line-height: 1.5; }
 
@@ -41,25 +41,25 @@
 
     .oc-page .oc-control {
         width: 100%; height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--oc-line);
-        background: rgba(120,120,128,.08); color: var(--oc-text); font: inherit; font-size: 13px; outline: none;
+        background: rgba(108,99,246,.1); color: var(--oc-text); font: inherit; font-size: 13px; outline: none;
         transition: background .15s, box-shadow .15s, border-color .15s;
     }
-    .oc-page .oc-control::placeholder { color: #8e8e93; }
+    .oc-page .oc-control::placeholder { color: #7a70c8; }
     .oc-page .oc-control:focus { background: #fff; border-color: var(--oc-accent); box-shadow: 0 0 0 4px var(--oc-accent-soft); }
     .oc-page textarea.oc-control { height: auto; min-height: 130px; padding: 12px 14px; line-height: 1.5; resize: vertical; }
 
     .oc-page .oc-drop {
         display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 16px 18px; border-radius: 12px;
-        border: 1.5px dashed rgba(78,139,188,.4); background: rgba(78,139,188,.05); transition: background .15s, border-color .15s;
+        border: 1.5px dashed rgba(108,99,246,.4); background: rgba(108,99,246,.05); transition: background .15s, border-color .15s;
     }
-    .oc-page .oc-drop:hover { background: rgba(78,139,188,.09); border-color: var(--oc-accent); }
+    .oc-page .oc-drop:hover { background: rgba(108,99,246,.09); border-color: var(--oc-accent); }
     .oc-page .oc-drop input[type=file] { font-size: 12px; color: var(--oc-muted); cursor: pointer; max-width: 100%; }
     .oc-page .oc-drop input[type=file]::file-selector-button {
         margin-right: 12px; padding: 7px 14px; border: 0; border-radius: 8px; background: #fff; color: #3a3a3c;
         font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,.1), 0 0 0 1px var(--oc-line);
     }
 
-    .oc-page .oc-preview { display: none; align-items: center; gap: 12px; margin-top: 12px; padding: 10px; border-radius: 12px; background: #fafafc; border: 1px solid var(--oc-line); }
+    .oc-page .oc-preview { display: none; align-items: center; gap: 12px; margin-top: 12px; padding: 10px; border-radius: 12px; background: #f6f3ff; border: 1px solid var(--oc-line); }
     .oc-page .oc-preview img { width: 64px; height: 64px; object-fit: cover; border-radius: 50%; border: 1px solid var(--oc-line); flex-shrink: 0; }
     .oc-page .oc-preview span { font-size: 12px; color: var(--oc-muted); line-height: 1.4; }
 
@@ -68,7 +68,7 @@
         font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: filter .15s, background .15s;
     }
     .oc-page .oc-btn { background: var(--oc-accent); color: #fff; } .oc-page .oc-btn:hover { filter: brightness(1.06); }
-    .oc-page .oc-btn-ghost { background: rgba(120,120,128,.1); color: #3a3a3c; } .oc-page .oc-btn-ghost:hover { background: rgba(120,120,128,.18); }
+    .oc-page .oc-btn-ghost { background: rgba(108,99,246,.12); color: #3a3a3c; } .oc-page .oc-btn-ghost:hover { background: rgba(108,99,246,.22); }
 
     @media (max-width: 800px) {
         .oc-page .oc-grid { grid-template-columns: 1fr; }

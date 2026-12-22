@@ -8,11 +8,11 @@
 
 <style>
     .kw-page {
-        --kw-accent: #4E8BBC;
-        --kw-accent-soft: rgba(78, 139, 188, .12);
+        --kw-accent: #6c63f6;
+        --kw-accent-soft: rgba(108,99,246, .12);
         --kw-text: #1d1d1f;
-        --kw-muted: #6e6e73;
-        --kw-line: rgba(0, 0, 0, .07);
+        --kw-muted: #55556a;
+        --kw-line: rgba(76,60,190,.13);
         --kw-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.04);
 
         max-width: 960px; margin: 0 auto; color: var(--kw-text);
@@ -21,14 +21,14 @@
     }
     .kw-page *, .kw-page *::before, .kw-page *::after { box-sizing: border-box; }
 
-    .kw-page .kw-back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 20px; font-size: 13px; font-weight: 500; color: #3b7aab; transition: opacity .15s; }
+    .kw-page .kw-back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 20px; font-size: 13px; font-weight: 500; color: #5b4bc9; transition: opacity .15s; }
     .kw-page .kw-back:hover { opacity: .7; }
     .kw-page .kw-back svg { width: 16px; height: 16px; }
 
     .kw-page .kw-card { background: #fff; border: 1px solid var(--kw-line); border-radius: 18px; box-shadow: var(--kw-shadow); overflow: hidden; margin-bottom: 32px; }
 
     .kw-page .kw-hero { display: flex; align-items: center; gap: 18px; padding: 28px 32px; border-bottom: 1px solid var(--kw-line); }
-    .kw-page .kw-avatar { width: 64px; height: 64px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; background: #C2E1FC; color: #2b5c8f; font-size: 22px; font-weight: 700; }
+    .kw-page .kw-avatar { width: 64px; height: 64px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; background: #e4ddff; color: #4b3bb0; font-size: 22px; font-weight: 700; }
     .kw-page .kw-hero-text { flex: 1; min-width: 0; }
     .kw-page .kw-name { font-size: 22px; font-weight: 700; letter-spacing: -.02em; margin: 0 0 4px; }
     .kw-page .kw-role { font-size: 13px; color: var(--kw-muted); margin: 0; }
@@ -37,7 +37,7 @@
     .kw-page .kw-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
     .kw-page .kw-green { background: rgba(52,199,89,.14); color: #248a3d; }
     .kw-page .kw-red   { background: rgba(255,59,48,.12); color: #c9342a; }
-    .kw-page .kw-gray  { background: rgba(120,120,128,.14); color: #6e6e73; }
+    .kw-page .kw-gray  { background: rgba(108,99,246,.17); color: #55556a; }
     .kw-page .kw-indigo { background: rgba(88,86,214,.12); color: #5856d6; }
 
     .kw-page .kw-body { padding: 28px 32px; }
@@ -54,15 +54,15 @@
     .kw-page .kw-value { font-size: 14px; font-weight: 600; line-height: 1.4; word-break: break-word; font-variant-numeric: tabular-nums; }
     .kw-page .kw-value.muted { color: var(--kw-muted); font-weight: 500; }
 
-    .kw-page .kw-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 18px 32px; border-top: 1px solid var(--kw-line); background: #fafafc; }
+    .kw-page .kw-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 18px 32px; border-top: 1px solid var(--kw-line); background: #f6f3ff; }
     .kw-page .kw-btn, .kw-page .kw-btn-ghost {
         display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 0 20px; border-radius: 10px; border: 0;
         font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: filter .15s, background .15s;
     }
     .kw-page .kw-btn { background: var(--kw-accent); color: #fff; }
     .kw-page .kw-btn:hover { filter: brightness(1.06); }
-    .kw-page .kw-btn-ghost { background: rgba(120,120,128,.1); color: #3a3a3c; }
-    .kw-page .kw-btn-ghost:hover { background: rgba(120,120,128,.18); }
+    .kw-page .kw-btn-ghost { background: rgba(108,99,246,.12); color: #3a3a3c; }
+    .kw-page .kw-btn-ghost:hover { background: rgba(108,99,246,.22); }
 
     @media (max-width: 700px) {
         .kw-page .kw-hero, .kw-page .kw-body, .kw-page .kw-foot { padding-left: 20px; padding-right: 20px; }

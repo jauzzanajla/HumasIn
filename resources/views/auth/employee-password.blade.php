@@ -32,7 +32,7 @@
             align-items: center;
             justify-content: center;
 
-            background: #f6f8f7;
+            background: #f3f0ff;
 
             font-family: 'Inter', sans-serif;
         }
@@ -47,14 +47,14 @@
         .card {
             background: #ffffff;
 
-            border: 1px solid #edf0ee;
+            border: 1px solid rgba(76,60,190,.13);
 
             border-radius: 18px;
 
             padding: 34px;
 
             box-shadow:
-                0 8px 30px rgba(30, 50, 40, 0.06);
+                0 8px 30px rgba(76, 60, 190, 0.18);
         }
 
         .brand {
@@ -67,7 +67,7 @@
         }
 
         .brand span {
-            color: #6EAE78;
+            color: #6c63f6;
         }
 
         .title {
@@ -87,7 +87,7 @@
             font-size: 12px;
             line-height: 1.6;
 
-            color: #90999f;
+            color: #55556a;
         }
 
         .employee-info {
@@ -97,7 +97,7 @@
 
             border-radius: 10px;
 
-            background: #f5f9f6;
+            background: #f6f3ff;
         }
 
         .employee-name {
@@ -112,7 +112,7 @@
 
             font-size: 10px;
 
-            color: #89938d;
+            color: #55556a;
         }
 
         .form-group {
@@ -137,7 +137,7 @@
 
             padding: 0 13px;
 
-            border: 1px solid #e2e6e4;
+            border: 1px solid rgba(76,60,190,.18);
 
             border-radius: 9px;
 
@@ -148,7 +148,7 @@
         }
 
         input:focus {
-            border-color: #6EAE78;
+            border-color: #6c63f6;
         }
 
         .hint {
@@ -156,7 +156,7 @@
 
             font-size: 10px;
 
-            color: #9aa1a6;
+            color: #8a80d0;
         }
 
         .error {
@@ -184,7 +184,7 @@
 
             border-radius: 9px;
 
-            background: #6EAE78;
+            background: #6c63f6;
 
             color: #ffffff;
 
@@ -197,7 +197,7 @@
         }
 
         .button:hover {
-            background: #5e9e69;
+            background: #5b4bc9;
         }
 
     </style>

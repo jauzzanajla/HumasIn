@@ -8,11 +8,11 @@
 
 <style>
     .mac-wrap {
-        --accent: #4E8BBC;
-        --accent-soft: rgba(78, 139, 188, .12);
+        --accent: #6c63f6;
+        --accent-soft: rgba(108,99,246, .12);
         --text: #1d1d1f;
-        --muted: #6e6e73;
-        --line: rgba(0, 0, 0, .07);
+        --muted: #55556a;
+        --line: rgba(76,60,190,.13);
         --surface: #ffffff;
         --shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px rgba(0, 0, 0, .04);
 
@@ -35,9 +35,9 @@
     .mac-btn-primary {
         display: inline-flex; align-items: center; gap: 8px;
         padding: 10px 18px; border-radius: 999px; border: 0;
-        background: linear-gradient(180deg, #5b98c8, #4E8BBC);
+        background: linear-gradient(135deg, #8b7bf7, #4f8bff);
         color: #fff; font-size: 13px; font-weight: 600; text-decoration: none;
-        box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 6px 16px rgba(78,139,188,.28), inset 0 1px 0 rgba(255,255,255,.25);
+        box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 6px 16px rgba(108,99,246,.28), inset 0 1px 0 rgba(255,255,255,.25);
         transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
         cursor: pointer;
     }
@@ -67,7 +67,7 @@
     .mac-stat-label { font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 2px; }
     .mac-stat-value { font-size: 28px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
 
-    .tone-blue   { background: rgba(78,139,188,.14); color: #3b7aab; }
+    .tone-blue   { background: rgba(108,99,246,.14); color: #5b4bc9; }
     .tone-indigo { background: rgba(88,86,214,.12);  color: #5856d6; }
     .tone-green  { background: rgba(52,199,89,.14);  color: #248a3d; }
     .tone-amber  { background: rgba(255,159,10,.15); color: #c77700; }
@@ -85,16 +85,16 @@
     .mac-search { position: relative; flex: 1; min-width: 260px; }
     .mac-search svg {
         position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
-        width: 16px; height: 16px; color: #8e8e93; pointer-events: none;
+        width: 16px; height: 16px; color: #7a70c8; pointer-events: none;
     }
     .mac-input, .mac-select {
         height: 38px; border-radius: 10px; border: 1px solid transparent;
-        background: rgba(120,120,128,.1); color: var(--text);
+        background: rgba(108,99,246,.12); color: var(--text);
         font: inherit; font-size: 13px; outline: none;
         transition: background .15s, box-shadow .15s, border-color .15s;
     }
     .mac-input { width: 100%; padding: 0 14px 0 36px; }
-    .mac-input::placeholder { color: #8e8e93; }
+    .mac-input::placeholder { color: #7a70c8; }
     .mac-select {
         width: 180px; padding: 0 32px 0 12px; appearance: none; cursor: pointer;
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
@@ -112,23 +112,23 @@
     .mac-btn:hover { filter: brightness(1.06); }
     .mac-btn-ghost {
         display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border-radius: 10px;
-        background: rgba(120,120,128,.1); color: #3a3a3c; font-size: 13px; font-weight: 600; text-decoration: none;
+        background: rgba(108,99,246,.12); color: #3a3a3c; font-size: 13px; font-weight: 600; text-decoration: none;
         transition: background .15s;
     }
-    .mac-btn-ghost:hover { background: rgba(120,120,128,.18); }
+    .mac-btn-ghost:hover { background: rgba(108,99,246,.22); }
 
     /* ---------- Table ---------- */
     .mac-table-wrap { overflow-x: auto; }
     .mac-table { width: 100%; border-collapse: collapse; min-width: 960px; }
     .mac-table thead th {
-        padding: 12px 20px; text-align: left; background: #fafafc;
+        padding: 12px 20px; text-align: left; background: #f6f3ff;
         font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
         color: var(--muted); border-bottom: 1px solid var(--line); white-space: nowrap;
     }
     .mac-table tbody td { padding: 14px 20px; vertical-align: middle; border-bottom: 1px solid var(--line); font-size: 13px; }
     .mac-table tbody tr:last-child td { border-bottom: 0; }
     .mac-table tbody tr { transition: background .15s; }
-    .mac-table tbody tr:hover { background: #f7f9fc; }
+    .mac-table tbody tr:hover { background: #f7f5ff; }
     .t-center { text-align: center !important; }
 
     .mac-thumb {
@@ -137,7 +137,7 @@
     }
     .mac-thumb-empty {
         width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center;
-        background: rgba(120,120,128,.1); color: #8e8e93;
+        background: rgba(108,99,246,.12); color: #7a70c8;
     }
     .mac-thumb-empty svg { width: 20px; height: 20px; }
 
@@ -170,20 +170,20 @@
         transition: background .15s, color .15s;
     }
     .act-detail { color: #3a3a3c; }
-    .act-detail:hover { background: rgba(120,120,128,.14); }
-    .act-edit { color: #3b7aab; }
+    .act-detail:hover { background: rgba(108,99,246,.17); }
+    .act-edit { color: #5b4bc9; }
     .act-edit:hover { background: var(--accent-soft); }
     .act-del { color: #c9342a; }
     .act-del:hover { background: rgba(255,59,48,.12); }
 
     /* Empty */
     .mac-empty { padding: 64px 20px; text-align: center; color: var(--muted); font-size: 13px; }
-    .mac-empty svg { width: 36px; height: 36px; margin-bottom: 10px; color: #c7c7cc; }
+    .mac-empty svg { width: 36px; height: 36px; margin-bottom: 10px; color: #c3b9f3; }
 
     /* Footer */
     .mac-foot {
         display: flex; justify-content: space-between; align-items: center; gap: 12px;
-        padding: 14px 20px; border-top: 1px solid var(--line); background: #fafafc;
+        padding: 14px 20px; border-top: 1px solid var(--line); background: #f6f3ff;
         font-size: 12px; color: var(--muted);
     }
 

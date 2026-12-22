@@ -8,8 +8,8 @@
 
 <style>
     .pc-page {
-        --pc-accent: #4E8BBC; --pc-accent-soft: rgba(78,139,188,.12);
-        --pc-text: #1d1d1f; --pc-muted: #6e6e73; --pc-line: rgba(0,0,0,.07);
+        --pc-accent: #6c63f6; --pc-accent-soft: rgba(108,99,246,.12);
+        --pc-text: #1d1d1f; --pc-muted: #55556a; --pc-line: rgba(76,60,190,.13);
         --pc-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.04);
         max-width: 960px; margin: 0 auto; color: var(--pc-text);
         font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif;
@@ -17,7 +17,7 @@
     }
     .pc-page *, .pc-page *::before, .pc-page *::after { box-sizing: border-box; }
 
-    .pc-page .pc-back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 20px; font-size: 13px; font-weight: 500; color: #3b7aab; }
+    .pc-page .pc-back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 20px; font-size: 13px; font-weight: 500; color: #5b4bc9; }
     .pc-page .pc-back:hover { opacity: .7; }
     .pc-page .pc-back svg { width: 16px; height: 16px; }
 
@@ -26,7 +26,7 @@
     .pc-page .pc-title { font-size: 17px; font-weight: 700; letter-spacing: -.015em; margin: 0 0 3px; }
     .pc-page .pc-sub { font-size: 13px; color: var(--pc-muted); margin: 0; }
     .pc-page .pc-body { padding: 32px; }
-    .pc-page .pc-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 18px 32px; border-top: 1px solid var(--pc-line); background: #fafafc; }
+    .pc-page .pc-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 18px 32px; border-top: 1px solid var(--pc-line); background: #f6f3ff; }
 
     .pc-page .pc-alert { margin-bottom: 24px; padding: 12px 16px; border-radius: 12px; background: rgba(255,59,48,.08); border: 1px solid rgba(255,59,48,.18); color: #b42318; font-size: 13px; line-height: 1.5; }
 
@@ -41,18 +41,18 @@
 
     .pc-page .pc-control {
         width: 100%; height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--pc-line);
-        background: rgba(120,120,128,.08); color: var(--pc-text); font: inherit; font-size: 13px; outline: none;
+        background: rgba(108,99,246,.1); color: var(--pc-text); font: inherit; font-size: 13px; outline: none;
         transition: background .15s, box-shadow .15s, border-color .15s;
     }
-    .pc-page .pc-control::placeholder { color: #8e8e93; }
+    .pc-page .pc-control::placeholder { color: #7a70c8; }
     .pc-page .pc-control:focus { background: #fff; border-color: var(--pc-accent); box-shadow: 0 0 0 4px var(--pc-accent-soft); }
     .pc-page textarea.pc-control { height: auto; min-height: 110px; padding: 12px 14px; line-height: 1.5; resize: vertical; }
 
     .pc-page .pc-drop {
         display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 16px 18px; border-radius: 12px;
-        border: 1.5px dashed rgba(78,139,188,.4); background: rgba(78,139,188,.05); transition: background .15s, border-color .15s;
+        border: 1.5px dashed rgba(108,99,246,.4); background: rgba(108,99,246,.05); transition: background .15s, border-color .15s;
     }
-    .pc-page .pc-drop:hover { background: rgba(78,139,188,.09); border-color: var(--pc-accent); }
+    .pc-page .pc-drop:hover { background: rgba(108,99,246,.09); border-color: var(--pc-accent); }
     .pc-page .pc-drop input[type=file] { font-size: 12px; color: var(--pc-muted); cursor: pointer; max-width: 100%; }
     .pc-page .pc-drop input[type=file]::file-selector-button {
         margin-right: 12px; padding: 7px 14px; border: 0; border-radius: 8px; background: #fff; color: #3a3a3c;
@@ -66,7 +66,7 @@
         font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: filter .15s, background .15s;
     }
     .pc-page .pc-btn { background: var(--pc-accent); color: #fff; } .pc-page .pc-btn:hover { filter: brightness(1.06); }
-    .pc-page .pc-btn-ghost { background: rgba(120,120,128,.1); color: #3a3a3c; } .pc-page .pc-btn-ghost:hover { background: rgba(120,120,128,.18); }
+    .pc-page .pc-btn-ghost { background: rgba(108,99,246,.12); color: #3a3a3c; } .pc-page .pc-btn-ghost:hover { background: rgba(108,99,246,.22); }
 
     @media (max-width: 800px) {
         .pc-page .pc-grid { grid-template-columns: 1fr; }

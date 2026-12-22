@@ -16,7 +16,7 @@
     .cat-count {
         display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
         padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
-        background: var(--accent-soft); color: #3b7aab;
+        background: var(--accent-soft); color: #5b4bc9;
     }
 
     .cat-search {
@@ -26,12 +26,12 @@
         transition: border-color .15s, box-shadow .15s;
     }
     .cat-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-    .cat-search > svg { width: 16px; height: 16px; color: #8e8e93; flex-shrink: 0; }
+    .cat-search > svg { width: 16px; height: 16px; color: #7a70c8; flex-shrink: 0; }
     .cat-search input {
         flex: 1; min-width: 0; height: 34px; border: 0; outline: 0; background: transparent;
         font: inherit; font-size: 13px; color: var(--text);
     }
-    .cat-search input::placeholder { color: #8e8e93; }
+    .cat-search input::placeholder { color: #7a70c8; }
     .cat-search .cat-go {
         height: 34px; padding: 0 16px; border: 0; border-radius: 999px; cursor: pointer;
         background: var(--accent); color: #fff; font: inherit; font-size: 12px; font-weight: 600;
@@ -40,10 +40,10 @@
     .cat-search .cat-go:hover { filter: brightness(1.07); }
     .cat-reset {
         display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
-        background: rgba(120,120,128,.12); color: #3a3a3c; text-decoration: none; flex-shrink: 0;
+        background: rgba(108,99,246,.14); color: #3a3a3c; text-decoration: none; flex-shrink: 0;
         transition: background .15s;
     }
-    .cat-reset:hover { background: rgba(120,120,128,.22); }
+    .cat-reset:hover { background: rgba(108,99,246,.26); }
     .cat-reset svg { width: 12px; height: 12px; }
 
     .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-bottom: 28px; }
@@ -56,7 +56,7 @@
     }
     .cat-card:hover {
         transform: translateY(-4px); border-color: var(--accent);
-        box-shadow: 0 2px 4px rgba(0,0,0,.04), 0 18px 40px rgba(78,139,188,.18);
+        box-shadow: 0 2px 4px rgba(0,0,0,.04), 0 18px 40px rgba(108,99,246,.18);
     }
 
     /* Efek Card Habis / Sold Out */
@@ -73,11 +73,11 @@
     .cat-sold-badge {
         display: inline-flex; align-items: center; gap: 4px;
         padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 600;
-        background: rgba(120,120,128,.16); color: #6e6e73;
+        background: rgba(108,99,246,.19); color: #55556a;
     }
     .cat-cta.disabled {
-        background: rgba(120,120,128,.15);
-        color: #8e8e93;
+        background: rgba(108,99,246,.18);
+        color: #7a70c8;
         pointer-events: none;
         box-shadow: none;
     }
@@ -92,7 +92,7 @@
 
     .cat-photo {
         position: relative; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden;
-        background: #f5f5f7; margin-bottom: 14px;
+        background: #f0ecff; margin-bottom: 14px;
     }
     .cat-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
     .cat-card:hover .cat-photo img { transform: scale(1.04); }
@@ -107,19 +107,19 @@
     .cat-meta {
         margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px;
         padding-top: 14px; border-top: 1px solid var(--line);
-        font-size: 12px; font-weight: 500; color: #6e6e73;
+        font-size: 12px; font-weight: 500; color: #55556a;
     }
     .cat-meta span { display: inline-flex; align-items: center; gap: 6px; }
-    .cat-meta svg { width: 14px; height: 14px; color: #8e8e93; }
-    .cat-meta .mac-cond { font-size: 12px; color: #6e6e73; }
+    .cat-meta svg { width: 14px; height: 14px; color: #7a70c8; }
+    .cat-meta .mac-cond { font-size: 12px; color: #55556a; }
 
     /* tombol muncul saat hover */
     .cat-cta {
         display: flex; align-items: center; justify-content: space-between;
         height: 0; margin-top: 0; padding: 0 16px; overflow: hidden; opacity: 0;
         border-radius: 12px; text-decoration: none; color: #fff; font-size: 13px; font-weight: 600;
-        background: linear-gradient(180deg, #5b98c8, #4E8BBC);
-        box-shadow: 0 6px 16px rgba(78,139,188,.28), inset 0 1px 0 rgba(255,255,255,.25);
+        background: linear-gradient(135deg, #8b7bf7, #4f8bff);
+        box-shadow: 0 6px 16px rgba(108,99,246,.28), inset 0 1px 0 rgba(255,255,255,.25);
         transition: height .2s ease, margin .2s ease, opacity .2s ease, filter .15s;
     }
     .cat-card:hover .cat-cta, .cat-cta:focus-visible { height: 42px; margin-top: 14px; opacity: 1; }
@@ -139,14 +139,33 @@
         padding: 72px 20px; text-align: center; color: var(--muted); font-size: 13px;
         background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow);
     }
-    .cat-empty svg { width: 40px; height: 40px; color: #c7c7cc; margin-bottom: 10px; }
+    .cat-empty svg { width: 40px; height: 40px; color: #c3b9f3; margin-bottom: 10px; }
     .cat-empty strong { display: block; font-size: 15px; color: var(--text); margin-bottom: 4px; }
 
     .cat-note { font-size: 12px; color: var(--muted); text-align: center; margin-bottom: 32px; }
 
+    /* HP: katalog ringkas 2 kolom (tampilan desktop tidak berubah) */
+    @media (max-width: 700px) {
+        .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
+        .cat-card { padding: 10px; border-radius: 16px; }
+        .cat-card:hover { transform: none; }
+        .cat-name { font-size: 13px; margin-bottom: 4px; }
+        .cat-photo { aspect-ratio: 4 / 3; border-radius: 11px; margin-bottom: 8px; }
+        .cat-photo-empty { font-size: 10px; gap: 2px; }
+        .cat-photo-empty svg { width: 22px; height: 22px; }
+        .cat-desc { font-size: 11px; line-height: 1.4; min-height: 0; margin-bottom: 8px; -webkit-line-clamp: 2; }
+        .cat-meta { flex-direction: column; align-items: flex-start; gap: 4px; padding-top: 8px; font-size: 11px; }
+        .cat-meta svg { width: 12px; height: 12px; }
+        .cat-cta, .cat-card:hover .cat-cta { height: 34px; margin-top: 8px; padding: 0 10px; opacity: 1; justify-content: center; border-radius: 10px; font-size: 12px; }
+        .cat-cta i { display: none; }
+        .cat-sold-badge { font-size: 10px; padding: 2px 6px; }
+        .cat-meta .mac-cond { font-size: 11px; }
+        .cat-cta.disabled { height: 34px !important; margin-top: 8px !important; }
+    }
+
     @media (max-width: 1280px) { .cat-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 960px)  { .cat-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 560px)  { .cat-grid { grid-template-columns: 1fr; } .cat-search { width: 100%; } }
+    @media (max-width: 560px)  { .cat-search { width: 100%; } }
 </style>
 
 <div class="mac-wrap">

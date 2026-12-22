@@ -17,9 +17,9 @@ class KalenderController extends Controller
      * Kode hex ini SAMA dengan pilihan warna di form Blade.
      */
     private const KATEGORI = [
-        'hijau'  => '#6EAE78',
+        'hijau' => '#6EAE78',
         'oranye' => '#E5A044',
-        'biru'   => '#5C88D9',
+        'biru' => '#5C88D9',
         'coklat' => '#8B654B',
     ];
 
@@ -33,7 +33,7 @@ class KalenderController extends Controller
     {
         // 1. Dukungan kegiatan yang sudah didelegasikan / diproses / selesai
         $dukungan = DukunganKegiatan::with('user')
-            ->whereIn('status', ['DIDELEGASIKAN', 'DIPROSES', 'SELESAI'])
+            ->whereIn('status', ['DIIDELEGASIKAN', 'DIPROSES', 'SELESAI'])
             ->whereNotNull('tanggal_pelaksanaan')
             ->get()
             ->map(fn (DukunganKegiatan $item) => $this->dukunganKeKalender($item));
@@ -63,7 +63,7 @@ class KalenderController extends Controller
 
         return response()->json([
             'message' => 'Pengingat berhasil ditambahkan.',
-            'data'    => $this->pengingatKeKalender($pengingat),
+            'data' => $this->pengingatKeKalender($pengingat),
         ], 201);
     }
 
@@ -73,7 +73,7 @@ class KalenderController extends Controller
 
         return response()->json([
             'message' => 'Pengingat berhasil diperbarui.',
-            'data'    => $this->pengingatKeKalender($pengingat->fresh()),
+            'data' => $this->pengingatKeKalender($pengingat->fresh()),
         ]);
     }
 
@@ -95,10 +95,10 @@ class KalenderController extends Controller
     public function updateEvent(Request $request, $id): JsonResponse
     {
         $validated = $request->validate([
-            'judul'    => 'required|string|max:255',
+            'judul' => 'required|string|max:255',
             'kategori' => 'required|string',
         ], [
-            'judul.required'    => 'Judul wajib diisi.',
+            'judul.required' => 'Judul wajib diisi.',
             'kategori.required' => 'Pilih kategori warna.',
         ]);
 
@@ -107,18 +107,18 @@ class KalenderController extends Controller
         if ($kategori === null) {
             return response()->json([
                 'message' => 'Kategori warna tidak valid.',
-                'errors'  => ['kategori' => ['Kategori warna tidak valid.']],
+                'errors' => ['kategori' => ['Kategori warna tidak valid.']],
             ], 422);
         }
 
         $event = DukunganKegiatan::findOrFail($id);
-        $event->nama_event     = $validated['judul'];
+        $event->nama_event = $validated['judul'];
         $event->kategori_warna = $kategori;   // selalu disimpan sebagai nama: hijau/oranye/biru/coklat
         $event->save();
 
         return response()->json([
             'message' => 'Event berhasil diperbarui.',
-            'data'    => $this->dukunganKeKalender($event->fresh('user')),
+            'data' => $this->dukunganKeKalender($event->fresh('user')),
         ]);
     }
 
@@ -131,14 +131,14 @@ class KalenderController extends Controller
     private function dukunganKeKalender(DukunganKegiatan $item): array
     {
         return [
-            'id'    => 'dukungan-' . $item->id,
+            'id' => 'dukungan-'.$item->id,
             'title' => $item->nama_event,
             'start' => $this->formatStart($item->tanggal_pelaksanaan),
             'color' => $this->warnaHex($item->kategori_warna),
             'extendedProps' => [
-                'type'       => 'dukungan',
-                'rid'        => $item->id,
-                'keterangan' => 'Lokasi: ' . ($item->lokasi ?: '-') . ' | Pemohon: ' . ($item->user?->name ?? '-'),
+                'type' => 'dukungan',
+                'rid' => $item->id,
+                'keterangan' => 'Lokasi: '.($item->lokasi ?: '-').' | Pemohon: '.($item->user?->name ?? '-'),
             ],
         ];
     }
@@ -146,13 +146,13 @@ class KalenderController extends Controller
     private function pengingatKeKalender(PengingatKalender $item): array
     {
         return [
-            'id'    => 'pengingat-' . $item->id,
+            'id' => 'pengingat-'.$item->id,
             'title' => $item->judul,
             'start' => $this->formatStart($item->tanggal, $item->jam),
             'color' => $this->warnaHex($item->warna),
             'extendedProps' => [
-                'type'       => 'pengingat',
-                'rid'        => $item->id,
+                'type' => 'pengingat',
+                'rid' => $item->id,
                 'keterangan' => $item->keterangan,
             ],
         ];
@@ -186,7 +186,7 @@ class KalenderController extends Controller
             return self::KATEGORI[strtolower($nilai)];
         }
 
-        if (!preg_match('/^#[0-9A-Fa-f]{6}$/', $nilai)) {
+        if (! preg_match('/^#[0-9A-Fa-f]{6}$/', $nilai)) {
             return self::WARNA_DEFAULT;
         }
 
@@ -242,24 +242,24 @@ class KalenderController extends Controller
         $request->merge(['warna' => strtoupper(trim((string) $request->input('warna')))]);
 
         $data = $request->validate([
-            'judul'      => 'required|string|max:100',
-            'tanggal'    => 'required|date',
-            'jam'        => ['nullable', 'regex:/^\d{2}:\d{2}(:\d{2})?$/'],
-            'warna'      => ['required', Rule::in(array_values(self::KATEGORI))],
+            'judul' => 'required|string|max:100',
+            'tanggal' => 'required|date',
+            'jam' => ['nullable', 'regex:/^\d{2}:\d{2}(:\d{2})?$/'],
+            'warna' => ['required', Rule::in(array_values(self::KATEGORI))],
             'keterangan' => 'nullable|string|max:255',
         ], [
-            'judul.required'   => 'Judul pengingat wajib diisi.',
-            'judul.max'        => 'Judul maksimal 100 karakter.',
+            'judul.required' => 'Judul pengingat wajib diisi.',
+            'judul.max' => 'Judul maksimal 100 karakter.',
             'tanggal.required' => 'Tanggal wajib diisi.',
-            'tanggal.date'     => 'Format tanggal tidak valid.',
-            'jam.regex'        => 'Format jam tidak valid.',
-            'warna.required'   => 'Pilih warna label.',
-            'warna.in'         => 'Pilih salah satu warna label yang tersedia.',
-            'keterangan.max'   => 'Keterangan maksimal 255 karakter.',
+            'tanggal.date' => 'Format tanggal tidak valid.',
+            'jam.regex' => 'Format jam tidak valid.',
+            'warna.required' => 'Pilih warna label.',
+            'warna.in' => 'Pilih salah satu warna label yang tersedia.',
+            'keterangan.max' => 'Keterangan maksimal 255 karakter.',
         ]);
 
         // Seragamkan: jam format HH:MM
-        $data['jam']   = !empty($data['jam']) ? substr($data['jam'], 0, 5) : null;
+        $data['jam'] = ! empty($data['jam']) ? substr($data['jam'], 0, 5) : null;
 
         return $data;
     }

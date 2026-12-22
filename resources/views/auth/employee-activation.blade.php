@@ -12,12 +12,12 @@
 
     <style>
         :root {
-            --accent: #4E8BBC;
-            --accent-dark: #3b7aab;
-            --accent-soft: rgba(78, 139, 188, .12);
+            --accent: #6c63f6;
+            --accent-dark: #5b4bc9;
+            --accent-soft: rgba(108, 99, 246, .14);
             --text: #1d1d1f;
-            --muted: #6e6e73;
-            --line: rgba(0, 0, 0, .08);
+            --muted: #55556a;
+            --line: rgba(76, 60, 190, .13);
             --shadow: 0 1px 2px rgba(0,0,0,.04), 0 12px 40px rgba(0,0,0,.07);
         }
 
@@ -39,7 +39,7 @@
         .auth-side {
             position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
             padding: clamp(32px, 4vw, 72px); color: #fff;
-            background: linear-gradient(145deg, #3b7aab 0%, #4E8BBC 55%, #6fa3cc 100%);
+            background: linear-gradient(145deg, #7b6cf6 0%, #6c63f6 45%, #4f8bff 100%);
         }
         .auth-side::before, .auth-side::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.08); pointer-events: none; }
         .auth-side::before { width: 520px; height: 520px; right: -180px; top: -160px; }
@@ -47,10 +47,10 @@
         .auth-side > * { position: relative; z-index: 1; }
 
         .auth-brand { font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
-        .auth-brand span { color: #cfe3f3; }
+        .auth-brand span { background: linear-gradient(90deg, #ffd1ec, #fff); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
         .auth-hero h2 { font-size: clamp(30px, 3vw, 48px); line-height: 1.15; font-weight: 700; letter-spacing: -.03em; margin-bottom: 16px; }
-        .auth-hero p { max-width: 480px; font-size: 16px; line-height: 1.7; color: rgba(255,255,255,.86); }
+        .auth-hero p { max-width: 480px; font-size: 16px; line-height: 1.7; color: rgba(255,255,255,.88); }
 
         .auth-steps { list-style: none; margin-top: 32px; display: flex; flex-direction: column; gap: 16px; counter-reset: step; }
         .auth-steps li { display: flex; align-items: center; gap: 14px; font-size: 14px; font-weight: 500; counter-increment: step; }
@@ -61,11 +61,11 @@
         .auth-foot { font-size: 12px; color: rgba(255,255,255,.7); }
 
         /* Panel kanan */
-        .auth-main { display: flex; align-items: center; justify-content: center; padding: 32px 24px; background: #f5f7fa; }
-        .auth-card { width: 100%; max-width: 440px; padding: 38px; background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
+        .auth-main { display: flex; align-items: center; justify-content: center; padding: 32px 24px; background: radial-gradient(circle at 15% 10%, rgba(139,123,247,.22), transparent 45%), radial-gradient(circle at 90% 90%, rgba(79,139,255,.18), transparent 45%), #f3f0ff; }
+        .auth-card { width: 100%; max-width: 440px; padding: 38px; background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 24px 50px -24px rgba(76,60,190,.35); }
 
         .card-brand { display: none; margin-bottom: 24px; text-align: center; font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
-        .card-brand span { color: var(--accent); }
+        .card-brand span { background: linear-gradient(90deg, #ec4899, #8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
         .card-icon { width: 44px; height: 44px; display: grid; place-items: center; margin-bottom: 16px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-dark); }
         .card-icon svg { width: 22px; height: 22px; }
@@ -83,21 +83,22 @@
         .form-label { display: block; margin-bottom: 7px; font-size: 12px; font-weight: 600; }
         .form-input {
             width: 100%; height: 46px; padding: 0 14px; border-radius: 12px;
-            border: 1px solid var(--line); background: rgba(120,120,128,.08); color: var(--text);
+            border: 1px solid var(--line); background: rgba(108,99,246,.08); color: var(--text);
             font: inherit; font-size: 14px; outline: none; transition: background .15s, box-shadow .15s, border-color .15s;
         }
-        .form-input::placeholder { color: #8e8e93; }
+        .form-input::placeholder { color: #8a80d0; }
         .form-input:focus { background: #fff; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
         .form-input.is-invalid { border-color: rgba(255,59,48,.5); background: rgba(255,59,48,.04); }
         .form-input.is-invalid:focus { border-color: #c9342a; box-shadow: 0 0 0 4px rgba(255,59,48,.12); }
 
         .btn { display: flex; align-items: center; justify-content: center; width: 100%; height: 46px; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: filter .15s, background .15s; }
-        .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 14px rgba(78,139,188,.35); margin-top: 6px; }
+        .btn-primary { background: linear-gradient(135deg, #8b7bf7, #4f8bff); color: #fff; box-shadow: 0 10px 22px -8px rgba(108,99,246,.55); margin-top: 6px; }
         .btn-primary:hover { filter: brightness(1.06); }
         .btn-primary:disabled { opacity: .7; cursor: wait; }
 
         .card-foot { margin-top: 24px; text-align: center; font-size: 13px; }
-        .card-foot a { color: var(--accent-dark); font-weight: 600; }
+        .card-foot a { display: inline-flex; align-items: center; gap: 6px; color: var(--accent-dark); font-weight: 600; }
+        .card-foot a svg { width: 15px; height: 15px; }
         .card-foot a:hover { text-decoration: underline; }
 
         @media (max-width: 900px) {
@@ -108,6 +109,7 @@
         }
         @media (max-width: 480px) {
             .auth-card { padding: 28px 22px; }
+            .form-input { font-size: 16px; }
         }
         @media (prefers-reduced-motion: reduce) {
             .form-input, .btn { transition: none; }
@@ -181,7 +183,7 @@
             </form>
 
             <div class="card-foot">
-                <a href="{{ route('login') }}">&larr; Kembali ke Login</a>
+                <a href="{{ route('login') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Kembali ke Login</a>
             </div>
 
         </div>
