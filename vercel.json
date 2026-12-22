@@ -1,6 +1,9 @@
 {
   "version": 2,
   "framework": null,
+  "regions": [
+    "sin1"
+  ],
   "functions": {
     "api/index.php": {
       "runtime": "vercel-php@0.7.2"
@@ -30,6 +33,10 @@
     {
       "src": "/robots.txt",
       "dest": "/public/robots.txt"
+    },
+    {
+      "src": "/storage/ruangan/(.*)",
+      "dest": "/images/ruangan/$1"
     },
     {
       "src": "/(.*)",
