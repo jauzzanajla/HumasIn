@@ -71,7 +71,7 @@
         --ev-text: #1d1d1f; --ev-muted: #55556a; --ev-line: rgba(76,60,190,.13);
         --ev-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.04);
         display: flex; flex-direction: column; gap: 20px;
-        max-width: 1280px; margin: 0 auto; color: var(--ev-text);
+        width: 100%; color: var(--ev-text);
         font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif;
         -webkit-font-smoothing: antialiased;
     }

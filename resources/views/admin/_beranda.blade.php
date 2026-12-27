@@ -16,7 +16,7 @@
         --ad-muted: #55556a;
         --ad-line: rgba(76,60,190,.13);
 
-        max-width: 1320px; margin: 0 auto; color: var(--ad-text);
+        width: 100%; color: var(--ad-text);
         font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif;
         -webkit-font-smoothing: antialiased;
     }

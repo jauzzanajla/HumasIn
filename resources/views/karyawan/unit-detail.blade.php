@@ -15,7 +15,7 @@
         --ut-line: rgba(76,60,190,.13);
         --ut-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.04);
 
-        max-width: 1280px; margin: 0 auto; color: var(--ut-text);
+        width: 100%; color: var(--ut-text);
         font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif;
         -webkit-font-smoothing: antialiased;
     }

@@ -11,7 +11,7 @@
         --pb-accent: #6c63f6; --pb-accent-soft: rgba(108,99,246,.12);
         --pb-text: #1d1d1f; --pb-muted: #55556a; --pb-line: rgba(76,60,190,.13);
         --pb-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.04);
-        max-width: 1280px; margin: 0 auto; color: var(--pb-text);
+        width: 100%; color: var(--pb-text);
         font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif;
         -webkit-font-smoothing: antialiased;
     }

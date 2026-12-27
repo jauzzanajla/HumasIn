@@ -89,7 +89,7 @@
         --ev-accent: #6c63f6; --ev-accent-soft: rgba(108,99,246,.12);
         --ev-text: #1d1d1f; --ev-muted: #55556a; --ev-line: rgba(76,60,190,.13);
         --ev-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.04);
-        max-width: 1280px; margin: 0 auto; color: var(--ev-text);
+        width: 100%; color: var(--ev-text);
         display: flex; flex-direction: column; gap: 24px;
         font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif;
         -webkit-font-smoothing: antialiased;
