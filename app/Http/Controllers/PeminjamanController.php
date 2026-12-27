@@ -348,7 +348,9 @@ class PeminjamanController extends Controller
             'alasan_penolakan.required_if' => 'Alasan penolakan wajib diisi jika pengajuan ditolak.',
         ]);
 
-        $pesan = DB::transaction(function () use ($id, $validated) {
+        $ditolakOtomatis = [];
+
+        $pesan = DB::transaction(function () use ($id, $validated, &$ditolakOtomatis) {
             $peminjaman = Peminjaman::lockForUpdate()->findOrFail($id);
 
             if ($peminjaman->status !== 'PENDING') {
@@ -414,10 +416,20 @@ class PeminjamanController extends Controller
                 'alasan_penolakan' => $validated['status'] === 'DITOLAK' ? $validated['alasan_penolakan'] : null,
             ]);
 
-            return $validated['status'] === 'DISETUJUI'
-                ? 'Pengajuan peminjaman berhasil disetujui.'
-                : 'Pengajuan peminjaman berhasil ditolak.';
+            if ($validated['status'] !== 'DISETUJUI') {
+                return 'Pengajuan peminjaman berhasil ditolak.';
+            }
+
+            $ditolakOtomatis = $this->tolakPengajuanYangBentrok($peminjaman);
+
+            return 'Pengajuan peminjaman berhasil disetujui.'
+                .(count($ditolakOtomatis) ? ' '.count($ditolakOtomatis).' pengajuan lain yang jadwalnya bentrok ditolak otomatis.' : '');
         }, 3);
+
+        foreach ($ditolakOtomatis as $tolak) {
+            $namaTolak = $tolak->aset?->nama_aset ?? $tolak->ruangan?->nama_ruangan ?? 'peminjaman';
+            Notifikasi::kirim($tolak->user_id, 'Peminjaman ditolak otomatis', "Pengajuan {$namaTolak} ditolak. Alasan: ".$tolak->alasan_penolakan, route('peminjaman.kelola', ['tab' => 'ditolak']), 'tolak');
+        }
 
         $p = Peminjaman::with(['aset', 'ruangan'])->find($id);
         $nama = $p?->aset?->nama_aset ?? $p?->ruangan?->nama_ruangan ?? 'peminjaman';
@@ -621,6 +633,56 @@ class PeminjamanController extends Controller
     }
 
     /**
+     * Setelah sebuah pengajuan disetujui, tolak otomatis pengajuan lain (masih PENDING)
+     * untuk ruangan/aset yang sama yang kini tidak bisa lagi disetujui karena jadwalnya bentrok
+     * (ruangan) atau stoknya tidak cukup lagi pada jadwal tersebut (aset).
+     *
+     * @return array<int, Peminjaman>
+     */
+    private function tolakPengajuanYangBentrok(Peminjaman $disetujui): array
+    {
+        $kolom = $disetujui->ruangan_id ? 'ruangan_id' : 'aset_id';
+        $fasilitas = $disetujui->ruangan_id
+            ? Ruangan::find($disetujui->ruangan_id)
+            : Aset::find($disetujui->aset_id);
+
+        if (! $fasilitas) {
+            return [];
+        }
+
+        $kandidat = Peminjaman::with(['aset', 'ruangan'])
+            ->where($kolom, $fasilitas->id)
+            ->where('status', 'PENDING')
+            ->whereKeyNot($disetujui->id)
+            ->whereRaw(self::MULAI.' < ?', [$this->gabung($disetujui->tanggal_selesai, $disetujui->jam_selesai)])
+            ->whereRaw(self::SELESAI.' > ?', [$this->gabung($disetujui->tanggal_mulai, $disetujui->jam_mulai)])
+            ->lockForUpdate()
+            ->get();
+
+        $alasan = 'Ditolak otomatis: jadwal bentrok dengan peminjaman lain yang sudah disetujui ('
+            .($disetujui->keperluan ?: 'peminjaman').', '
+            .Carbon::parse($disetujui->tanggal_mulai)->format('d/m/Y').' '.substr((string) $disetujui->jam_mulai, 0, 5)
+            .' - '.Carbon::parse($disetujui->tanggal_selesai)->format('d/m/Y').' '.substr((string) $disetujui->jam_selesai, 0, 5).').';
+
+        $ditolak = [];
+
+        foreach ($kandidat as $pengajuan) {
+            try {
+                if ($fasilitas instanceof Ruangan) {
+                    $this->assertRoomAvailable($fasilitas, $pengajuan->tanggal_mulai, $pengajuan->jam_mulai, $pengajuan->tanggal_selesai, $pengajuan->jam_selesai, $pengajuan->id);
+                } else {
+                    $this->assertAssetStock($fasilitas, $pengajuan->tanggal_mulai, $pengajuan->jam_mulai, $pengajuan->tanggal_selesai, $pengajuan->jam_selesai, (int) $pengajuan->jumlah, $pengajuan->id);
+                }
+            } catch (ValidationException) {
+                $pengajuan->update(['status' => 'DITOLAK', 'alasan_penolakan' => mb_substr($alasan, 0, 255)]);
+                $ditolak[] = $pengajuan;
+            }
+        }
+
+        return $ditolak;
+    }
+
+    /**
      * Gabungkan tanggal + jam menjadi "Y-m-d H:i:s".
      * Aman walau tanggal dari database berbentuk "2026-11-08 00:00:00" (cast date).
      */
@@ -690,6 +752,7 @@ class PeminjamanController extends Controller
 
                 return [
                     'id' => $p->id,
+                    'ruangan_id' => $p->ruangan_id,
                     'ruangan' => $p->ruangan?->nama_ruangan ?? '-',
                     'judul' => $p->keperluan ?? 'Peminjaman ruangan',
                     'peminjam' => $p->user?->karyawan?->nama ?? $p->user?->name ?? '-',

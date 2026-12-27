@@ -61,6 +61,20 @@
     .pr-page .pr-alert { margin-bottom: 22px; padding: 12px 16px; border-radius: 12px; background: rgba(255,59,48,.08); border: 1px solid rgba(255,59,48,.18); color: #b42318; font-size: 13px; line-height: 1.5; }
     .pr-page .pr-alert ul { margin: 0; padding-left: 16px; }
 
+    /* Cek bentrok jadwal langsung saat mengisi form */
+    .pr-page .pr-clash { display: flex; gap: 12px; align-items: flex-start; margin-top: 16px; padding: 14px 16px; border-radius: 14px; font-size: 13px; line-height: 1.5; }
+    .pr-page .pr-clash[hidden] { display: none; }
+    .pr-page .pr-clash svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 1px; }
+    .pr-page .pr-clash b { display: block; font-size: 13.5px; margin-bottom: 2px; }
+    .pr-page .pr-clash ul { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .pr-page .pr-clash li { padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.7); }
+    .pr-page .pr-clash li small { display: block; opacity: .85; }
+    .pr-page .pr-clash.bentrok { background: #fff0f0; border: 1px solid rgba(220,38,38,.35); color: #b42318; }
+    .pr-page .pr-clash.antre { background: #fff7e6; border: 1px solid rgba(229,160,68,.45); color: #8a5300; }
+    .pr-page .pr-clash.aman { background: #eefaf1; border: 1px solid rgba(52,168,83,.35); color: #1e7b3c; }
+    .pr-page .pr-clash.cek { background: #f3f0ff; border: 1px solid rgba(108,99,246,.25); color: #5b4bc9; }
+    .pr-page .pr-btn:disabled { opacity: .55; cursor: not-allowed; filter: grayscale(.3); }
+
     .pr-page .pr-section { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--pr-muted); padding-bottom: 8px; border-bottom: 1px solid var(--pr-line); margin: 0 0 16px; }
     .pr-page .pr-section:not(:first-child) { margin-top: 26px; }
     .pr-page .pr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; }
@@ -162,7 +176,7 @@
 
                 <div class="pr-note-box">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
-                    <span>Durasi peminjaman maksimal {{ $ruangan->durasi_maksimal }} {{ $satuan }}. Jadwal yang bentrok dengan peminjaman lain akan ditolak sistem.</span>
+                    <span>Durasi peminjaman maksimal {{ $ruangan->durasi_maksimal }} {{ $satuan }}. Jadwal yang bentrok dengan peminjaman yang sudah disetujui akan ditolak sistem, dan bila ada beberapa pengajuan di jam yang sama, yang lain ditolak otomatis begitu salah satunya disetujui.</span>
                 </div>
 
                 <div class="pr-section">Jadwal</div>
@@ -184,6 +198,8 @@
                         <x-input-jam name="jam_selesai" class="pr-control" value="{{ old('jam_selesai') }}" required />
                     </div>
                 </div>
+
+                <div class="pr-clash" id="prBentrok" role="status" aria-live="polite" hidden></div>
 
                 <div class="pr-section">Detail Peminjaman</div>
                 <div class="pr-grid">
@@ -215,11 +231,126 @@
 
             <div class="pr-foot">
                 <a href="{{ route('peminjaman.ruangan') }}" class="pr-btn-ghost">Batal</a>
-                <button type="submit" class="pr-btn">Kirim Pengajuan</button>
+                <button type="submit" class="pr-btn" id="prKirim">Kirim Pengajuan</button>
             </div>
         </form>
 
     </div>
 </div>
+
+<script>
+/*
+ * Cek bentrok jadwal saat tanggal/jam diisi: peminjaman yang sudah disetujui
+ * di ruangan ini dan jamnya beririsan akan ditolak sistem, jadi tombol kirim dikunci.
+ */
+(function () {
+    const RUANGAN_ID = {{ (int) $ruangan->id }};
+    const URL_JADWAL = @json(route('peminjaman.jadwal.kalender'));
+    const form = document.querySelector('.pr-page form');
+    const kotak = document.getElementById('prBentrok');
+    const tombol = document.getElementById('prKirim');
+    const isian = ['tanggal_mulai', 'jam_mulai', 'tanggal_selesai', 'jam_selesai'].map(function (n) { return form.querySelector('[name="' + n + '"]'); });
+    const cacheBulan = {};
+    let adaBentrok = false;
+    let urutan = 0;
+
+    const ikon = {
+        bentrok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
+        antre: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+        aman: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>',
+        cek: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
+    };
+
+    function esc(t) { const d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; }
+    function jamValid(v) { return /^([01]\d|2[0-3]):[0-5]\d$/.test(v || ''); }
+    function formatWaktu(iso) {
+        const d = new Date(iso);
+        return d.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' }) + ', ' + iso.slice(11, 16);
+    }
+    function tampil(jenis, judul, isi) {
+        kotak.className = 'pr-clash ' + jenis;
+        kotak.innerHTML = ikon[jenis] + '<div><b>' + judul + '</b>' + (isi || '') + '</div>';
+        kotak.hidden = false;
+    }
+    function kunci(bentrok) {
+        adaBentrok = bentrok;
+        tombol.disabled = bentrok;
+        tombol.textContent = bentrok ? 'Jadwal Bentrok' : 'Kirim Pengajuan';
+    }
+    function daftarBulan(mulai, selesai) {
+        const hasil = [];
+        const d = new Date(mulai.slice(0, 7) + '-01T00:00');
+        const akhir = selesai.slice(0, 7);
+        while (hasil.length < 6) {
+            const k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+            hasil.push(k);
+            if (k >= akhir) break;
+            d.setMonth(d.getMonth() + 1);
+        }
+        return hasil;
+    }
+    function ambilBulan(bulan) {
+        if (!cacheBulan[bulan]) {
+            cacheBulan[bulan] = fetch(URL_JADWAL + '?bulan=' + bulan, { headers: { 'Accept': 'application/json' } })
+                .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+                .then(function (j) { return j.events || []; })
+                .catch(function (e) { delete cacheBulan[bulan]; throw e; });
+        }
+        return cacheBulan[bulan];
+    }
+
+    function periksa() {
+        const [tglMulai, jamMulai, tglSelesai, jamSelesai] = isian.map(function (el) { return (el.value || '').trim(); });
+        if (!tglMulai || !tglSelesai || !jamValid(jamMulai) || !jamValid(jamSelesai)) { kotak.hidden = true; kunci(false); return; }
+
+        const mulai = tglMulai + 'T' + jamMulai;
+        const selesai = tglSelesai + 'T' + jamSelesai;
+        if (selesai <= mulai) { kotak.hidden = true; kunci(false); return; }
+
+        const nomor = ++urutan;
+        tampil('cek', 'Memeriksa jadwal ruangan...');
+        Promise.all(daftarBulan(mulai, selesai).map(ambilBulan)).then(function (hasil) {
+            if (nomor !== urutan) return;
+            const unik = {};
+            hasil.flat().forEach(function (ev) { unik[ev.id] = ev; });
+            const irisan = Object.values(unik).filter(function (ev) {
+                return Number(ev.ruangan_id) === RUANGAN_ID && ev.mulai < selesai && ev.selesai > mulai;
+            }).sort(function (a, b) { return a.mulai < b.mulai ? -1 : 1; });
+
+            const disetujui = irisan.filter(function (ev) { return ev.status === 'DISETUJUI'; });
+            const menunggu = irisan.filter(function (ev) { return ev.status !== 'DISETUJUI'; });
+            const baris = function (ev) { return '<li><b>' + esc(ev.judul) + '</b><small>' + formatWaktu(ev.mulai) + ' sampai ' + formatWaktu(ev.selesai) + '</small></li>'; };
+
+            if (disetujui.length) {
+                tampil('bentrok', 'Pengajuan bentrok dengan jadwal yang sudah disetujui',
+                    'Ruangan ini sudah dipakai pada jam tersebut. Pilih tanggal atau jam lain.<ul>' + disetujui.map(baris).join('') + '</ul>');
+                kunci(true);
+            } else if (menunggu.length) {
+                tampil('antre', 'Ada pengajuan lain yang menunggu persetujuan di jam ini',
+                    'Anda tetap bisa mengajukan. Jika salah satu disetujui admin, pengajuan lain di jam yang sama otomatis ditolak.<ul>' + menunggu.map(baris).join('') + '</ul>');
+                kunci(false);
+            } else {
+                tampil('aman', 'Jadwal tersedia', 'Belum ada peminjaman lain di ruangan ini pada jam tersebut.');
+                kunci(false);
+            }
+        }).catch(function () {
+            if (nomor !== urutan) return;
+            tampil('antre', 'Jadwal belum bisa diperiksa', 'Periksa koneksi Anda. Sistem tetap akan mengecek bentrok saat pengajuan dikirim.');
+            kunci(false);
+        });
+    }
+
+    let tunda;
+    isian.forEach(function (el) {
+        ['input', 'change'].forEach(function (ev) {
+            el.addEventListener(ev, function () { clearTimeout(tunda); tunda = setTimeout(periksa, 350); });
+        });
+    });
+    form.addEventListener('submit', function (e) {
+        if (adaBentrok) { e.preventDefault(); kotak.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    });
+    periksa();
+})();
+</script>
 
 @endsection
