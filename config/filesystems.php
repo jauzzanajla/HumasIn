@@ -38,7 +38,24 @@ return [
             'report' => false,
         ],
 
-        'public' => [
+        /*
+         * Di production (Vercel) file publik disimpan di Supabase Storage lewat
+         * API S3-nya, karena disk Vercel tidak permanen. Di lokal tetap folder biasa.
+         */
+        'public' => env('PUBLIC_DISK_DRIVER') === 's3' ? [
+            'driver' => 's3',
+            'key' => env('SUPABASE_S3_KEY'),
+            'secret' => env('SUPABASE_S3_SECRET'),
+            'token' => env('SUPABASE_S3_TOKEN'),
+            'region' => env('SUPABASE_S3_REGION', 'ap-southeast-1'),
+            'bucket' => env('SUPABASE_S3_BUCKET', 'humasin'),
+            'endpoint' => env('SUPABASE_S3_ENDPOINT'),
+            'url' => env('SUPABASE_PUBLIC_URL'),
+            'use_path_style_endpoint' => true,
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => true,
+        ] : [
             'driver' => 'local',
             'root' => storage_path('app/public'),
             'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',

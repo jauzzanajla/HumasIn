@@ -35,8 +35,11 @@
       "dest": "/public/robots.txt"
     },
     {
-      "src": "/storage/ruangan/(.*)",
-      "dest": "/images/ruangan/$1"
+      "src": "/storage/(.*)",
+      "status": 307,
+      "headers": {
+        "Location": "https://rifhvkuecdiawrspvgvr.supabase.co/storage/v1/object/public/humasin/$1"
+      }
     },
     {
       "src": "/(.*)",
