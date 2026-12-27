@@ -168,7 +168,7 @@
     @media (max-width: 560px)  { .cat-search { width: 100%; } }
 </style>
 
-<div class="mac-wrap">
+<div class="mac-wrap" style="max-width: none;">
 
     {{-- HEADER + SEARCH --}}
     <div class="cat-bar">
