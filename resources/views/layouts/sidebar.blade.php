@@ -181,6 +181,10 @@
                 @endif
             </a>
 
+            <a href="{{ route('panduan.index') }}" class="sidebar-link {{ request()->routeIs('panduan.*') ? 'active' : '' }}">
+                Panduan Penggunaan
+            </a>
+
             {{-- Publikasi --}}
             @php
                 $publikasiActive = request()->routeIs('publikasi.*');

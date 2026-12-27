@@ -1254,6 +1254,10 @@
     });
 </script>
 
+@auth
+    @include('layouts._panduan-tur')
+@endauth
+
 @stack('scripts')
 </body>
 </html>

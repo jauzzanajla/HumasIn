@@ -212,7 +212,7 @@
             <button type="button" class="kl-btn soft" @click="keHariIni()" :disabled="sedangBulanIni()">Hari ini</button>
 
             @if($isPrivileged)
-                <button type="button" class="kl-btn" @click="bukaModalTambah()">
+                <button type="button" class="kl-btn" data-panduan="tambah-pengingat" @click="bukaModalTambah()">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
                     Tambah Pengingat
                 </button>

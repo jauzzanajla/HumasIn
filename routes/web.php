@@ -270,6 +270,16 @@ Route::middleware(['auth', 'no-cache'])->group(function () {
 
     /*
     |--------------------------------------------------------------------------
+    | PANDUAN PENGGUNAAN
+    |--------------------------------------------------------------------------
+    | Daftar alur per peran (config/panduan.php) yang dipandu langkah demi langkah.
+    */
+    Route::view('/panduan-penggunaan', 'panduan.index')
+        ->middleware('auth')
+        ->name('panduan.index');
+
+    /*
+    |--------------------------------------------------------------------------
     | NOTIFIKASI
     |--------------------------------------------------------------------------
     */
